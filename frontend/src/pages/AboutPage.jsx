@@ -117,8 +117,9 @@ export function AboutPage() {
             </li>
           </ol>
           <p className="muted">
-            Kits com 2 peças do mesmo modelo têm 3% de desconto; com 3 peças ou mais, 15%.
-            O desconto é aplicado automaticamente — não precisa de cupom.
+            Combos com 2 peças diferentes têm 3% de desconto; com 3 peças diferentes ou
+            mais, 15%, limitado a R$ 150. O desconto é aplicado automaticamente — não
+            precisa de cupom.
           </p>
         </div>
       </section>

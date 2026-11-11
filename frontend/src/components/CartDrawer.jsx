@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button, Dialog, Nudge, ProgressBar, QuantityStepper } from "../design-system";
 import { useCart } from "../context/CartContext";
-import { computeLineDiscount, nextQuantityOffer } from "../lib/pricing";
 import { formatBRL } from "../lib/format";
 import { Icon } from "./Icon";
 
@@ -23,6 +22,8 @@ export function CartDrawer() {
     freeShippingProgress,
     freeShippingThresholdCents,
     afterDiscountCents,
+    distinctCount,
+    nextComboTier,
   } = useCart();
 
   const title = (
@@ -74,14 +75,29 @@ export function CartDrawer() {
             )}
           </div>
 
+          {nextComboTier ? (
+            <div className="cart-item__offer">
+              <p>
+                <strong>Combo:</strong> adicione mais uma peça diferente e o desconto vai
+                para {nextComboTier.percent}% (você tem {distinctCount}{" "}
+                {distinctCount === 1 ? "peça diferente" : "peças diferentes"} no carrinho).
+              </p>
+              <Button
+                as={Link}
+                to="/produtos"
+                variant="secondary"
+                size="sm"
+                onClick={closeCart}
+              >
+                Ver peças
+              </Button>
+            </div>
+          ) : null}
+
           <div className="cart-items">
             {items.map((item) => {
               const key = itemKey(item);
-              const lineTotal =
-                item.priceCents * item.quantity -
-                computeLineDiscount(item.priceCents, item.quantity);
-              const offer = nextQuantityOffer(item.priceCents, item.quantity);
-              const canAddMore = item.quantity < item.stock;
+              const lineTotal = item.priceCents * item.quantity;
 
               return (
                 <div className="cart-item" key={key}>
@@ -107,28 +123,6 @@ export function CartDrawer() {
                       />
                       <span className="cart-item__price">{formatBRL(lineTotal)}</span>
                     </div>
-                    {offer && canAddMore ? (
-                      <div className="cart-item__offer">
-                        <p>
-                          <strong>+1 peça deste modelo:</strong>{" "}
-                          {offer.percent === 3
-                            ? "ganhe 3% de desconto"
-                            : "o desconto sobe para 15%"}{" "}
-                          neste item
-                          {offer.savingsCents > 0
-                            ? ` (mais ${formatBRL(offer.savingsCents)} de economia).`
-                            : "."}
-                        </p>
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          onClick={() => updateQuantity(key, offer.nextQuantity)}
-                          aria-label={`Adicionar +1 peça de ${item.name}`}
-                        >
-                          Adicionar +1 peça
-                        </Button>
-                      </div>
-                    ) : null}
                     <button
                       type="button"
                       className="cart-item__remove"
@@ -151,7 +145,7 @@ export function CartDrawer() {
             </div>
             {discountCents > 0 ? (
               <div className="summary-row summary-row--discount">
-                <span>Desconto por quantidade</span>
+                <span>Desconto por peças diferentes</span>
                 <span>-{formatBRL(discountCents)}</span>
               </div>
             ) : null}
@@ -168,8 +162,9 @@ export function CartDrawer() {
               compra.
             </p>
             <Nudge>
-              O desconto por quantidade é aplicado automaticamente e aparece em reais para
-              facilitar a comparação (contabilidade mental e efeito chamariz nos kits).
+              O desconto por peças diferentes é aplicado automaticamente sobre o subtotal e
+              aparece em reais para facilitar a comparação (contabilidade mental e efeito
+              chamariz nos combos).
             </Nudge>
           </div>
 

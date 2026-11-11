@@ -12,7 +12,11 @@ from pathlib import Path
 from .seed_data import PRODUCTS, REVIEWS
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = BASE_DIR / "data" / "mostruario.db"
+DEFAULT_DB_PATH = (
+    Path("/tmp/mostruario.db")
+    if os.getenv("VERCEL")
+    else BASE_DIR / "data" / "mostruario.db"
+)
 
 FREE_SHIPPING_THRESHOLD_CENTS = 19900
 FLAT_SHIPPING_CENTS = 990

@@ -648,7 +648,7 @@
   color: var(--color-muted);
 }
 
-/* Faixa de kits --------------------------------------------------------- */
+/* Faixa de combos ------------------------------------------------------- */
 
 .kit-band {
   background: var(--color-ink);
@@ -1191,15 +1191,6 @@
   height: 8px;
   border-radius: 50%;
   background: currentColor;
-}
-
-.kit-savings {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-success-soft);
-  color: var(--color-success);
-  font-size: var(--text-xs);
-  font-weight: 600;
 }
 
 .bundle-panel {

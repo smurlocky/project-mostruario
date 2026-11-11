@@ -14,7 +14,6 @@ import {
   maskZip,
   onlyDigits,
 } from "../lib/format";
-import { computeLineDiscount } from "../lib/pricing";
 
 const INITIAL_FORM = {
   name: "",
@@ -511,9 +510,7 @@ export function CheckoutPage() {
 
               <div className="order-summary__items">
                 {items.map((item) => {
-                  const lineTotal =
-                    item.priceCents * item.quantity -
-                    computeLineDiscount(item.priceCents, item.quantity);
+                  const lineTotal = item.priceCents * item.quantity;
                   return (
                     <div className="summary-item" key={itemKey(item)}>
                       <div className="summary-item__media">
@@ -538,7 +535,7 @@ export function CheckoutPage() {
                 </div>
                 {discountCents > 0 ? (
                   <div className="summary-row summary-row--discount">
-                    <span>Desconto por quantidade</span>
+                    <span>Desconto por peças diferentes</span>
                     <span>-{formatBRL(discountCents)}</span>
                   </div>
                 ) : null}
@@ -556,9 +553,9 @@ export function CheckoutPage() {
                 </p>
                 {discountCents === 0 ? (
                   <p className="field__hint">
-                    Com 3 peças do mesmo modelo, você ganha 15% de desconto.{" "}
+                    Com 3 peças diferentes, você ganha 15% de desconto.{" "}
                     <Link className="link-underline" to="/produtos">
-                      Montar um kit
+                      Montar um combo
                     </Link>
                   </p>
                 ) : null}

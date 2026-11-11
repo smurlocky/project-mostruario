@@ -104,7 +104,7 @@ export function OrderPage() {
                     </p>
                     {item.discount_cents > 0 ? (
                       <p className="field__hint" style={{ color: "var(--color-success)" }}>
-                        Desconto por quantidade: -{formatBRL(item.discount_cents)}
+                        Desconto por peças diferentes: -{formatBRL(item.discount_cents)}
                       </p>
                     ) : null}
                   </div>
@@ -120,7 +120,7 @@ export function OrderPage() {
               </div>
               {order.discount_cents > 0 ? (
                 <div className="summary-row summary-row--discount">
-                  <span>Desconto por quantidade</span>
+                  <span>Desconto por peças diferentes</span>
                   <span>-{formatBRL(order.discount_cents)}</span>
                 </div>
               ) : null}

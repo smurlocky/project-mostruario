@@ -11,9 +11,9 @@ comportamentais** da Unidade II, aplicando as duas coisas de forma explícita e 
 
 - Catálogo, busca, filtros, página de produto, carrinho persistido, checkout validado e
   comprovante de pedido.
-- Reforço contextual de quantidade no carrinho: ao ter 1 ou 2 peças do mesmo modelo, a
-  interface mostra o próximo desconto e permite adicionar mais uma peça com um clique.
-- Regras reais de negócio no servidor: estoque, kits progressivos, frete e cashback.
+- Reforço contextual de combo no carrinho: ao ter 1 ou 2 peças diferentes, a interface
+  mostra o próximo desconto e sugere adicionar outra peça diferente.
+- Regras reais de negócio no servidor: estoque, combos progressivos, frete e cashback.
 - Design system próprio em CSS, documentado em [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 - Acessibilidade WCAG 2.2 AA com auditoria automatizada sem violações nas páginas
   principais — detalhes em [`docs/ACESSIBILIDADE_E_VIESES.md`](docs/ACESSIBILIDADE_E_VIESES.md).
@@ -134,9 +134,11 @@ O seed é recriado, incluindo a data de término da promoção (7 dias após o p
 
 ## Regras de negócio
 
-- **Desconto por quantidade, por produto:** 2 peças = 3%; 3 peças ou mais = 15%.
-  O desconto é calculado no servidor, arredondado para o real mais próximo.
-- **Kits:** 1 peça (preço cheio), 2 peças (3%, opção chamariz) e 3 peças (15%, destacado).
+- **Desconto por peças diferentes:** 2 peças diferentes = 3%; 3 peças diferentes ou
+  mais = 15%, limitado a R$ 150. O desconto incide sobre o subtotal e é calculado no
+  servidor, arredondado para o real mais próximo.
+- **Combos:** 1 peça (preço cheio), 2 peças diferentes (3%, opção chamariz) e 3 peças
+  diferentes ou mais (15%, destacado).
 - **Frete:** grátis acima de R$ 199 após descontos; abaixo disso, R$ 9,90 para entrega.
   Retirada no ateliê é sempre grátis.
 - **Cashback:** 5% do total do pedido é informado como crédito futuro. Não é debitado nem
@@ -164,7 +166,7 @@ O seed é recriado, incluindo a data de término da promoção (7 dias após o p
 | Ancoragem | preço anterior riscado | explicação de que é o preço praticado antes da campanha |
 | Prova social | avaliações, “mais escolhido”, compras na semana | origem dos dados e comentários na íntegra |
 | Escassez honesta | “restam X unidades” | estoque real do ateliê, atualizado a cada pedido |
-| Efeito chamariz | kit de 2 peças (3%) ao lado do kit de 3 (15%) | nota explicando a comparação |
+| Efeito chamariz | combo de 2 peças diferentes (3%) ao lado do combo de 3 peças diferentes (15%) | nota explicando a comparação |
 | Contabilidade mental | cashback de 5% | valor em reais e aviso de que é crédito futuro |
 | Efeito padrão | primeira cor pré-selecionada | aviso e troca livre |
 | Mera exposição | destaque e ordenação “mais relevantes” | critérios e opção de reordenar |

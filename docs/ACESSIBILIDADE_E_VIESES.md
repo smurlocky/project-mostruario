@@ -111,11 +111,11 @@ aplicar apenas as que podem ser explicadas e auditadas.
 | **Ancoragem** | preço anterior riscado ao lado do atual | cards, produto, carrinho | nota diz que é o preço praticado antes da campanha, não valor inflado |
 | **Prova social** | avaliações com autor e data, média, “mais escolhido”, compras na semana | home, produto, “mais escolhido” | comentários na íntegra; selo explicado; dados vêm dos pedidos do ateliê |
 | **Escassez honesta** | “restam X unidades” e “últimas unidades” | produto, cards | usa o estoque real do banco, decrementado a cada pedido; sem contador falso |
-| **Efeito chamariz** | kit de 2 peças com 3% ao lado do kit de 3 com 15%; no carrinho, oferta contextual de +1 peça com a economia exata | página de produto, carrinho, checkout, faixa de kits | nota explica a comparação; avulso continua disponível; desconto calculado no servidor |
-| **Contabilidade mental** | cashback de 5% em reais e economia incremental ao adicionar mais uma peça | produto, carrinho, checkout, pedido | valores calculados no servidor; cashback é apresentado como crédito futuro |
+| **Efeito chamariz** | combo de 2 peças diferentes com 3% ao lado do combo de 3 peças diferentes com 15%; no carrinho, oferta de combo com a economia exata | página de produto, carrinho, checkout, faixa de combos | nota explica a comparação; avulso continua disponível; desconto calculado no servidor |
+| **Contabilidade mental** | cashback de 5% em reais e economia incremental ao adicionar uma peça diferente | produto, carrinho, checkout, pedido | valores calculados no servidor; cashback é apresentado como crédito futuro |
 | **Efeito padrão** | primeira cor pré-selecionada; entrega como opção inicial | produto, checkout | nota avisa; todas as cores têm o mesmo preço; retirada é alternativa |
 | **Mera exposição** | ordenação “mais relevantes” combina destaque e vendas | catálogo, home | critério explicado; select permite reordenar |
-| **Enquadramento** | “economize R$ X” junto do percentual | preços e kits | valor absoluto e percentual sempre juntos |
+| **Enquadramento** | “economize R$ X” junto do percentual | preços e combos | valor absoluto e percentual sempre juntos |
 | **Viés do presente** | contagem regressiva da promoção | topo, produto | data final real gravada no banco; sem reinício artificial |
 | **Aversão à perda** | frete grátis acima de R$ 199 | carrinho e checkout | barra mostra quanto falta e o valor é calculado sem esconder o frete |
 | **Halo/priming** | texto editorial sobre linho, algodão e produção local | home, sobre | conteúdo informativo, sem promessa de benefício não comprovado |

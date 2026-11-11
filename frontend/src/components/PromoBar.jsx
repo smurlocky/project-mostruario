@@ -32,7 +32,7 @@ export function PromoBar() {
     <div className="announcement">
       <div className="container announcement__inner">
         <span>
-          <strong>Semana de lançamento:</strong> até 15% off em kits · termina em{" "}
+          <strong>Semana de lançamento:</strong> até 15% off em combos · termina em{" "}
           {countdownLabel(remaining)}
         </span>
         <Link className="announcement__link" to="/produtos">

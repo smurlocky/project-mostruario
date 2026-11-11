@@ -45,7 +45,34 @@ GET /api/store
   "flat_shipping_cents": 990,
   "cashback_percent": 5,
   "promo_ends_at": "2026-11-16T06:11:09+00:00",
-  "bundle_rules": "2 peças do mesmo produto: 3% de desconto. 3 peças ou mais: 15% de desconto. Frete grátis acima de R$ 199."
+  "bundle_rules": "2 peças diferentes: 3% de desconto. 3 peças diferentes ou mais: 15% de desconto, limitado a R$ 150. Frete grátis acima de R$ 199.",
+  "combo_tiers": [
+    {
+      "pieces": 1,
+      "percent": 0,
+      "label": "1 peça",
+      "note": "Preço cheio, sem desconto de combo.",
+      "highlight": false,
+      "decoy": false
+    },
+    {
+      "pieces": 2,
+      "percent": 3,
+      "label": "2 peças diferentes",
+      "note": "Desconto pequeno de 3%: a opção de comparação para o combo de 3 peças (efeito chamariz).",
+      "highlight": false,
+      "decoy": true
+    },
+    {
+      "pieces": 3,
+      "percent": 15,
+      "label": "3 peças diferentes ou mais",
+      "note": "Melhor desconto: 15% no carrinho, limitado a R$ 150. Vale para peças de modelos diferentes.",
+      "highlight": true,
+      "decoy": false
+    }
+  ],
+  "max_combo_discount_cents": 15000
 }
 ```
 
@@ -117,44 +144,13 @@ Ordenações:
   "review_count": 203,
   "sales_week": 61,
   "badge": "Últimas unidades",
-  "featured": true,
-  "bundles": [
-    {
-      "id": "avulso",
-      "label": "1 peça",
-      "pieces": 1,
-      "price_cents": 28900,
-      "per_piece_cents": 28900,
-      "savings_cents": 0,
-      "highlight": false,
-      "decoy": false,
-      "note": "Preço unitário cheio."
-    },
-    {
-      "id": "duo",
-      "label": "Kit 2 peças",
-      "pieces": 2,
-      "price_cents": 56100,
-      "per_piece_cents": 28050,
-      "savings_cents": 1700,
-      "highlight": false,
-      "decoy": true,
-      "note": "Desconto de 3% no total..."
-    },
-    {
-      "id": "trio",
-      "label": "Kit 3 peças",
-      "pieces": 3,
-      "price_cents": 73700,
-      "per_piece_cents": 24566,
-      "savings_cents": 13000,
-      "highlight": true,
-      "decoy": false,
-      "note": "Melhor preço por peça: 15% de desconto no total do kit."
-    }
-  ]
+  "featured": true
 }
 ```
+
+Os endpoints de produto não retornam `bundles`. As faixas de combo ficam em
+`GET /api/store` (`combo_tiers` e `max_combo_discount_cents`) e o desconto é aplicado
+sobre o subtotal de peças diferentes no carrinho.
 
 ## Detalhe do produto
 

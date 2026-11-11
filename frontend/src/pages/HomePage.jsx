@@ -4,6 +4,8 @@ import { useResource } from "../hooks/useResource";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api } from "../lib/api";
 import { formatBRL } from "../lib/format";
+import { buildComboExample } from "../lib/pricing";
+import { useStore } from "../context/StoreContext";
 import { ProductGrid } from "../components/ProductGrid";
 import { ProductGridSkeleton } from "../design-system";
 import { Newsletter } from "../components/Newsletter";
@@ -69,6 +71,7 @@ const BENEFITS = [
 
 export function HomePage() {
   useDocumentTitle("Início");
+  const store = useStore();
   const featured = useResource(
     (signal) => api.products({ featured: true, limit: 8 }, signal),
     [],
@@ -79,7 +82,14 @@ export function HomePage() {
   const heroMain = products[0];
   const heroSmall = products[1];
   const highlight = products[2] || products[0];
-  const kitProduct = products.find((product) => product.bundles) || products[0];
+  const kitProduct = products[0];
+  const comboExample = kitProduct
+    ? buildComboExample(
+        kitProduct.price_cents,
+        store.combo_tiers,
+        store.max_combo_discount_cents,
+      )
+    : [];
   const visibleCategories = (categories.data || FALLBACK_CATEGORIES).slice(0, 8);
 
   return (
@@ -293,30 +303,30 @@ export function HomePage() {
             <div className="kit-band__grid">
               <div>
                 <span className="eyebrow">Compre junto, economize junto</span>
-                <h2 id="kits-title">Kits que fazem sentido</h2>
+                <h2 id="kits-title">Combos que fazem sentido</h2>
                 <p>
-                  Quanto mais peças do mesmo modelo, menor o preço por peça. Sem cupom, sem
-                  letra miúda: o desconto aparece automaticamente no carrinho.
+                  Quanto mais peças diferentes no carrinho, maior o desconto. Sem cupom,
+                  sem letra miúda: o desconto aparece automaticamente no carrinho.
                 </p>
                 <div className="kit-band__actions">
                   <Button as={Link} to="/produtos">
-                    Montar meu kit
+                    Montar meu combo
                   </Button>
                   <Button as={Link} to="/sobre#como-comprar" variant="secondary">
                     Como funciona
                   </Button>
                 </div>
                 <Nudge>
-                  O kit de 2 peças tem desconto pequeno de propósito: ele serve de
-                  comparação para o kit de 3, que tem o melhor preço por peça (efeito
-                  chamariz). Você pode comprar 1 peça avulsa normalmente.
+                  O combo de 2 peças diferentes tem desconto pequeno de propósito: ele
+                  serve de comparação para o de 3 peças diferentes, que tem o melhor
+                  percentual (efeito chamariz). Você pode comprar 1 peça avulsa normalmente.
                 </Nudge>
               </div>
 
-              <div className="kit-visual" aria-label="Exemplo de preços dos kits">
+              <div className="kit-visual" aria-label="Exemplo de preços dos combos">
                 {kitProduct ? (
                   <>
-                    {kitProduct.bundles.map((bundle) => (
+                    {comboExample.map((bundle) => (
                       <div
                         key={bundle.id}
                         className={`kit-visual__row ${
@@ -335,12 +345,13 @@ export function HomePage() {
                       </div>
                     ))}
                     <p className="kit-visual__note">
-                      Exemplo com {kitProduct.name.toLowerCase()}. O desconto é aplicado ao
-                      adicionar a quantidade correspondente ao carrinho.
+                      Exemplo ilustrativo com peças de valor igual ao de{" "}
+                      {kitProduct.name.toLowerCase()}. O desconto vale para peças diferentes
+                      no carrinho.
                     </p>
                   </>
                 ) : (
-                  <p className="kit-visual__note">Carregando exemplo de kit…</p>
+                  <p className="kit-visual__note">Carregando exemplo de combo…</p>
                 )}
               </div>
             </div>

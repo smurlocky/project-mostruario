@@ -34,7 +34,7 @@ app = FastAPI(
     title="Ateliê Mariá — API do mostruário",
     description=(
         "API do mostruário digital de uma loja de roupas autoral e local. "
-        "Inclui catálogo, avaliações, kits progressivos e pedidos."
+        "Inclui catálogo, avaliações, combos progressivos por peças diferentes e pedidos."
     ),
     version="1.0.0",
     lifespan=lifespan,

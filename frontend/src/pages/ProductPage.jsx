@@ -26,7 +26,7 @@ import {
   installmentText,
   plural,
 } from "../lib/format";
-import { computeLineDiscount } from "../lib/pricing";
+import { buildComboExample } from "../lib/pricing";
 
 function popularSize(sizes) {
   if (sizes.includes("M")) return "M";
@@ -115,7 +115,11 @@ export function ProductPage() {
 
   const percent = discountPercent(product.price_cents, product.original_price_cents);
   const sizeHint = popularSize(product.sizes);
-  const kitDiscount = computeLineDiscount(product.price_cents, quantity);
+  const comboExample = buildComboExample(
+    product.price_cents,
+    store.combo_tiers,
+    store.max_combo_discount_cents,
+  );
   const lowStock = product.stock > 0 && product.stock <= 5;
   const soldOut = product.stock === 0;
 
@@ -328,22 +332,15 @@ export function ProductPage() {
             </Nudge>
           </div>
 
-          {kitDiscount > 0 ? (
-            <p className="kit-savings">
-              Com {quantity} peças, você economiza {formatBRL(kitDiscount)} nesta compra
-              ({quantity >= 3 ? "15%" : "3%"} de desconto por quantidade).
-            </p>
-          ) : null}
-
           <section className="bundle-panel" aria-labelledby="kits-produto">
             <div className="bundle-panel__head">
               <h2 className="bundle-panel__title" id="kits-produto">
-                Preço por quantidade
+                Desconto por peças diferentes
               </h2>
-              <span className="bundle-panel__hint">O desconto entra automático no carrinho</span>
+              <span className="bundle-panel__hint">Vale para peças diferentes no carrinho</span>
             </div>
             <div className="bundle-table">
-              {product.bundles.map((bundle) => (
+              {comboExample.map((bundle) => (
                 <div
                   key={bundle.id}
                   className={`bundle-row ${bundle.highlight ? "bundle-row--highlight" : ""}`}
@@ -367,10 +364,14 @@ export function ProductPage() {
                 </div>
               ))}
             </div>
+            <p className="field__hint">
+              Exemplo ilustrativo com peças de valor igual ao desta peça. O desconto real é
+              calculado no carrinho sobre o subtotal das peças diferentes.
+            </p>
             <Nudge>
-              O kit de 2 peças tem desconto de apenas 3% de propósito; ele serve de
-              comparação para o kit de 3, com 15% (efeito chamariz). O avulso continua
-              disponível pelo preço cheio.
+              O combo de 2 peças diferentes tem desconto de apenas 3% de propósito; ele
+              serve de comparação para o de 3 peças diferentes, com 15% (efeito chamariz).
+              O avulso continua disponível pelo preço cheio.
             </Nudge>
           </section>
 

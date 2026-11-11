@@ -34,6 +34,35 @@ export function roundToReal(cents) {
   return Math.round(cents / 100) * 100;
 }
 
+export function buildComboExample(
+  priceCents,
+  tiers = COMBO_TIERS,
+  maxComboDiscountCents = MAX_COMBO_DISCOUNT_CENTS,
+) {
+  return tiers.map((tier) => {
+    const subtotalCents = priceCents * tier.pieces;
+    const savingsCents =
+      tier.percent > 0
+        ? Math.min(
+            roundToReal(subtotalCents * (tier.percent / 100)),
+            maxComboDiscountCents,
+          )
+        : 0;
+    const totalCents = subtotalCents - savingsCents;
+    return {
+      id: tier.pieces,
+      pieces: tier.pieces,
+      label: tier.label,
+      note: tier.note,
+      percent: tier.percent,
+      highlight: tier.highlight,
+      price_cents: totalCents,
+      per_piece_cents: Math.round(totalCents / tier.pieces),
+      savings_cents: savingsCents,
+    };
+  });
+}
+
 export function comboPercentFor(distinctCount, tiers = COMBO_TIERS) {
   return tiers
     .filter((tier) => tier.percent > 0 && tier.pieces <= distinctCount)

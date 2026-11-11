@@ -50,7 +50,7 @@ as decisões de interface com os conceitos estudados: WCAG 2.2 e vieses comporta
 
 **Conteúdo**
 
-- 10 peças, 8 categorias, avaliações, kits, carrinho, checkout e comprovante.
+- 10 peças, 8 categorias, avaliações, combos, carrinho, checkout e comprovante.
 - Público: pessoas que compram moda local e querem previsibilidade.
 - Diferencial: transparência + acessibilidade desde o componente.
 
@@ -67,8 +67,8 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 
 - Preço atual e preço anterior.
 - Selo de estoque e avaliações.
-- Tabela de kits.
-- Oferta de “+1 peça” no carrinho.
+- Tabela de combos por peças diferentes.
+- Oferta de combo por peças diferentes no carrinho.
 - Cashback em reais.
 - Checkout e comprovante.
 
@@ -126,19 +126,19 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 **Conteúdo**
 
 1. **Ancoragem:** preço anterior riscado.
-2. **Efeito chamariz:** kit de 2 peças com 3% ao lado do kit de 3 com 15%.
+2. **Efeito chamariz:** combo de 2 peças diferentes com 3% ao lado do combo de 3 peças diferentes com 15%.
 3. **Prova social:** avaliações, “mais escolhido” e compras na semana.
 
 **O que dizer**
 
-> “O kit de 2 peças não é o melhor negócio: ele existe para comparar com o de 3. Isso é
-> efeito chamariz. A diferença é que eu explico isso no modo transparência e mostro a
-> economia em reais, não só o percentual.”
+> “O combo de 2 peças diferentes não é o melhor negócio: ele existe para comparar com o
+> de 3 peças diferentes. Isso é efeito chamariz. A diferença é que eu explico isso no
+> modo transparência e mostro a economia em reais, não só o percentual.”
 
 **Mostre**
 
-- A tabela “Preço por quantidade” na página do produto.
-- A oferta “+1 peça deste modelo” no carrinho.
+- A tabela “Desconto por peças diferentes” na página do produto.
+- A oferta de combo por peças diferentes no carrinho.
 - O modo transparência.
 
 ### Slide 8 — Transparência e ética (1 min)
@@ -190,7 +190,7 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 
 - Destaque a promessa da marca e a promoção com data final.
 - Mostre os cards com preço, avaliação e selo.
-- Mostre a faixa “Kits que fazem sentido”.
+- Mostre a faixa “Combos que fazem sentido”.
 - Diga: “o desconto aparece automaticamente, sem cupom”.
 
 ### Passo 2 — Página de produto
@@ -198,7 +198,7 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 - Abra “Vestido Midi Terracota”.
 - Mostre preço atual, preço anterior e economia.
 - Mostre avaliações e o selo “mais escolhido”.
-- Role até “Preço por quantidade”.
+- Role até “Desconto por peças diferentes”.
 - Explique o efeito chamariz em uma frase.
 
 ### Passo 3 — Adicionar ao carrinho
@@ -207,12 +207,12 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 - O carrinho abre sozinho.
 - Mostre a oferta contextual:
 
-> “+1 peça deste modelo: ganhe 3% de desconto neste item (mais R$ 17,00 de economia).”
+> “Combo: adicione mais uma peça diferente e o desconto vai para 3%.”
 
-- Clique em “Adicionar +1 peça”.
+- Adicione uma peça de outro modelo (ou clique em “Ver peças”).
 - Mostre o desconto mudando e a nova oferta:
 
-> “o desconto sobe para 15% neste item.”
+> “Combo: adicione mais uma peça diferente e o desconto vai para 15%.”
 
 - Diga: “esse é o reforço do chamariz no momento da decisão, não só na página do produto”.
 
@@ -222,7 +222,7 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 - Abra “Acessibilidade” no rodapé ou no cabeçalho.
 - Ative “Modo transparência”.
 - Volte ao carrinho.
-- Mostre o bloco “Transparência: o desconto por quantidade...”.
+- Mostre o bloco “Transparência: o desconto por peças diferentes...”.
 
 ### Passo 5 — Checkout
 
@@ -249,7 +249,7 @@ Legenda: **Sim** = usado de forma deliberada; **Não** = evitado de propósito;
 | # | Card | Usado? | Onde aparece | Como explicar | Cuidado ético |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Efeito Ancoragem | **Sim** | preço anterior riscado | o primeiro número serve de referência | dizer que é o preço praticado antes da campanha |
-| 2 | Efeito Chamariz | **Sim** | kit 2 peças (3%) vs kit 3 peças (15%); oferta “+1 peça” no carrinho | a opção pior faz a melhor parecer vantagem | avulso continua disponível; economia em reais |
+| 2 | Efeito Chamariz | **Sim** | combo 2 peças diferentes (3%) vs 3 peças diferentes (15%); oferta de combo no carrinho | a opção pior faz a melhor parecer vantagem | avulso continua disponível; economia em reais |
 | 3 | Efeito Halo | **Sim** | narrativa de ateliê local, linho, cuidado, avaliações | uma impressão positiva contamina a avaliação do todo | não inventar certificações ou prêmios |
 | 4 | Efeito Hawthorne | **Não** | — | não alegamos que o cliente está sendo observado | evitar pressão de “todos estão vendo” |
 | 5 | Efeito Holofote | **Não** | — | não exploramos vergonha ou exposição social | não constranger o usuário |
@@ -284,13 +284,14 @@ Legenda: **Sim** = usado de forma deliberada; **Não** = evitado de propósito;
 > “O Ateliê Mariá é um e-commerce fictício de moda local. Ele usa React e FastAPI e foi
 > construído com WCAG 2.2 AA e vieses comportamentais transparentes. A pessoa consegue
 > comprar, receber um código de pedido e entender por que a interface está sugerindo um
-> kit ou um cashback.”
+> combo ou um cashback.”
 
 ### Pitch de 1 minuto
 
 > “O projeto nasceu de dois materiais: o guia WCAG e o baralho de vieses. A aplicação tem
-> catálogo, produto, carrinho, checkout e comprovante. No produto, mostro kits com efeito
-> chamariz; no carrinho, reforço a oferta de quantidade com a economia em reais. Tudo o
+> catálogo, produto, carrinho, checkout e comprovante. No produto, mostro combos por
+> peças diferentes com efeito chamariz; no carrinho, reforço a oferta de combo com a
+> economia em reais. Tudo o
 > que é persuasivo pode ser explicado pelo modo transparência. A acessibilidade está nos
 > componentes: foco, labels, contraste, escala de texto e alto contraste. Os testes de API
 > passam e a auditoria axe não encontrou violações nas páginas principais.”
@@ -318,10 +319,11 @@ Use o roteiro dos slides 1–9, mas sem demo. Termine com limitações e o que a
 > “Para o preço não depender do navegador. O frontend mostra uma prévia, mas o backend
 > valida estoque, desconto, frete e total antes de gravar o pedido.”
 
-**“Por que o kit de 2 peças tem só 3%?”**
+**“Por que o combo de 2 peças diferentes tem só 3%?”**
 
-> “É o efeito chamariz. Ele serve de comparação para o kit de 3, que tem 15%. A diferença
-> é que isso está explicado na interface e o avulso continua disponível.”
+> “É o efeito chamariz. Ele serve de comparação para o combo de 3 peças diferentes, que
+> tem 15%. A diferença é que isso está explicado na interface e o avulso continua
+> disponível.”
 
 **“O cashback é dinheiro real?”**
 
@@ -356,7 +358,7 @@ Use o roteiro dos slides 1–9, mas sem demo. Termine com limitações e o que a
 Se o tempo for curto:
 
 1. **1 min:** problema e proposta.
-2. **2 min:** demo do produto + carrinho + oferta de quantidade.
+2. **2 min:** demo do produto + carrinho + oferta de combo.
 3. **1 min:** acessibilidade e transparência.
 4. **1 min:** resultados, limitações e aprendizado.
 
@@ -400,8 +402,8 @@ GET /api/admin/orders
 - `docs/ACESSIBILIDADE_E_VIESES.md`: tabela completa e critérios.
 - `docs/DESIGN_SYSTEM.md`: tokens, componentes e decisões visuais.
 - `docs/API.md`: rotas, exemplos e regras de negócio.
-- `frontend/src/components/CartDrawer.jsx`: oferta “+1 peça”.
-- `frontend/src/pages/ProductPage.jsx`: tabela de kits e vieses.
+- `frontend/src/components/CartDrawer.jsx`: oferta de combo por peças diferentes.
+- `frontend/src/pages/ProductPage.jsx`: tabela de combos e vieses.
 - `frontend/src/design-system/Nudge.jsx`: modo transparência.
 - `frontend/src/context/PreferencesContext.jsx`: alto contraste, escala e movimento.
 
@@ -409,7 +411,7 @@ GET /api/admin/orders
 
 - [ ] Banco limpo e aplicação abrindo.
 - [ ] Carrinho vazio no navegador.
-- [ ] Produto com estoque para demonstrar a oferta de +1 peça.
+- [ ] Produto com estoque e outro de categoria diferente para demonstrar a oferta de combo.
 - [ ] Modo transparência desligado no início (para ligar durante a demo).
 - [ ] Alto contraste desligado no início.
 - [ ] Slides com prints de backup.
@@ -421,6 +423,6 @@ GET /api/admin/orders
 ## 10. Fechamento sugerido
 
 > “O que eu levo deste projeto é que acessibilidade e persuasão não são opostos. Dá para
-> sugerir um kit, destacar uma avaliação e mostrar a economia sem esconder informação. O
+> sugerir um combo, destacar uma avaliação e mostrar a economia sem esconder informação. O
 > limite ético é simples: se eu não consigo explicar a técnica para a pessoa usuária, ela
 > não deveria estar na interface.”
