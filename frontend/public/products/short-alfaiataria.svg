@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustração de um short de alfaiataria marinho com pregas frontais">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8DEE6"/>
+      <stop offset="1" stop-color="#B4C0CF"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#3B4A60"/>
+      <stop offset="0.55" stop-color="#2D3A4E"/>
+      <stop offset="1" stop-color="#222C3B"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#121A24" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="172" cy="198" r="130" fill="#F4F7FA" opacity="0.45"/>
+  <path d="M0 810 Q 230 750 430 790 T 800 752 V1000 H0 Z" fill="#9DAAB9" opacity="0.28"/>
+  <g filter="url(#soft)">
+    <path d="M280 292 L520 292 L536 366 L522 626 L420 626 L406 476 L394 476 L380 626 L278 626 L264 366 Z" fill="url(#cloth)"/>
+    <path d="M280 292 L520 292 L522 338 L278 338 Z" fill="#222C3B"/>
+    <path d="M278 338 Q400 356 522 338" fill="none" stroke="#17202C" stroke-width="4" opacity="0.75"/>
+    <path d="M400 338 L400 392 Q372 406 356 392" fill="none" stroke="#17202C" stroke-width="4" opacity="0.6"/>
+    <path d="M306 342 L338 342 M462 342 L494 342" stroke="#17202C" stroke-width="3" opacity="0.55"/>
+    <path d="M304 350 Q292 450 292 540 M496 350 Q508 450 508 540" fill="none" stroke="#4C5C73" stroke-width="3" opacity="0.5"/>
+    <path d="M340 356 Q334 460 332 610 M460 356 Q466 460 468 610" stroke="#4C5C73" stroke-width="2" opacity="0.4" fill="none"/>
+    <path d="M278 602 L380 602 M420 602 L522 602" stroke="#17202C" stroke-width="3" opacity="0.5"/>
+    <path d="M264 640 L380 640 M420 640 L536 640" stroke="#17202C" stroke-width="2" opacity="0.3"/>
+  </g>
+  <text x="400" y="952" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#121A24" opacity="0.45">MARIÁ</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustração de um vestido midi terracota com decote em V e amarração na cintura">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD5C4"/>
+      <stop offset="1" stop-color="#D2AF97"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#B4643F"/>
+      <stop offset="0.55" stop-color="#A95534"/>
+      <stop offset="1" stop-color="#8F4529"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#482112" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="628" cy="212" r="142" fill="#F8F1E6" opacity="0.4"/>
+  <path d="M0 818 Q 220 742 420 790 T 800 748 V1000 H0 Z" fill="#BC8D6F" opacity="0.3"/>
+  <g filter="url(#soft)">
+    <path d="M320 246 L386 224 L400 300 L414 224 L480 246 L520 332 L490 356 L506 432 L642 812 Q400 866 158 812 L294 432 L310 356 L280 332 Z" fill="url(#cloth)"/>
+    <path d="M386 224 L400 300 L414 224" fill="none" stroke="#7E3A20" stroke-width="6"/>
+    <path d="M320 246 L386 224 M480 246 L414 224" stroke="#7E3A20" stroke-width="4" opacity="0.6"/>
+    <path d="M294 432 Q400 466 506 432" fill="none" stroke="#7E3A20" stroke-width="5" opacity="0.7"/>
+    <path d="M298 418 Q400 450 502 418" fill="none" stroke="#C47852" stroke-width="10" opacity="0.55"/>
+    <path d="M392 446 Q360 480 334 474 M408 446 Q440 480 466 474" fill="none" stroke="#7E3A20" stroke-width="5" opacity="0.65"/>
+    <path d="M158 812 Q400 866 642 812" fill="none" stroke="#7E3A20" stroke-width="4" opacity="0.55"/>
+    <path d="M206 790 Q280 720 320 470" stroke="#C47852" stroke-width="2" opacity="0.4" fill="none"/>
+    <path d="M594 790 Q520 720 480 470" stroke="#C47852" stroke-width="2" opacity="0.4" fill="none"/>
+    <path d="M400 470 L400 850" stroke="#7E3A20" stroke-width="2" opacity="0.22"/>
+    <path d="M240 700 Q400 740 560 700" stroke="#7E3A20" stroke-width="2" opacity="0.2" fill="none"/>
+  </g>
+  <text x="400" y="952" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#482112" opacity="0.45">MARIÁ</text>
+</svg>

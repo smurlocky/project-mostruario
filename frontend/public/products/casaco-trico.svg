@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustração de um casaco de tricô creme com textura trançada e bolsos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0E8D9"/>
+      <stop offset="1" stop-color="#DACCB6"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#F1E6D2"/>
+      <stop offset="0.55" stop-color="#E9DDC8"/>
+      <stop offset="1" stop-color="#D6C6AC"/>
+    </linearGradient>
+    <pattern id="knit" width="28" height="22" patternUnits="userSpaceOnUse">
+      <path d="M2 4 Q8 0 14 4 T26 4 M2 15 Q8 11 14 15 T26 15" fill="none" stroke="#C9B696" stroke-width="2" opacity="0.55"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#463622" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="628" cy="204" r="140" fill="#FBF7EF" opacity="0.45"/>
+  <path d="M0 812 Q 230 750 430 790 T 800 752 V1000 H0 Z" fill="#C6B496" opacity="0.28"/>
+  <g filter="url(#soft)">
+    <path d="M246 386 L188 420 L172 716 L232 726 L268 500 Z" fill="url(#cloth)"/>
+    <path d="M554 386 L612 420 L628 716 L568 726 L532 500 Z" fill="url(#cloth)"/>
+    <path d="M286 252 L380 224 Q400 246 420 224 L514 252 L574 356 L544 394 L528 824 Q400 854 272 824 L256 394 L226 356 Z" fill="url(#cloth)"/>
+    <path d="M380 224 Q400 246 420 224" fill="none" stroke="#C2AF8E" stroke-width="6"/>
+    <path d="M286 252 L380 224 M514 252 L420 224" stroke="#C2AF8E" stroke-width="4" opacity="0.6"/>
+    <path d="M226 612 Q400 640 574 612 L574 806 Q400 840 226 806 Z" fill="url(#knit)" opacity="0.8"/>
+    <path d="M256 540 L544 540" stroke="#C2AF8E" stroke-width="12" opacity="0.55"/>
+    <path d="M400 540 L400 592" stroke="#C2AF8E" stroke-width="12" opacity="0.55"/>
+    <path d="M384 592 L416 592" stroke="#C2AF8E" stroke-width="12" opacity="0.55"/>
+    <g fill="#A98F66">
+      <circle cx="400" cy="340" r="7"/>
+      <circle cx="400" cy="398" r="7"/>
+      <circle cx="400" cy="456" r="7"/>
+    </g>
+    <path d="M300 660 L360 660 L360 700 L300 700 Z" fill="none" stroke="#C2AF8E" stroke-width="3" opacity="0.55"/>
+    <path d="M440 660 L500 660 L500 700 L440 700 Z" fill="none" stroke="#C2AF8E" stroke-width="3" opacity="0.55"/>
+    <path d="M272 808 Q400 838 528 808" fill="none" stroke="#C2AF8E" stroke-width="4" opacity="0.5"/>
+    <path d="M272 300 Q268 520 270 800 M528 300 Q532 520 530 800" stroke="#D8C8AC" stroke-width="2" opacity="0.5" fill="none"/>
+  </g>
+  <text x="400" y="952" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#463622" opacity="0.42">MARIÁ</text>
+</svg>

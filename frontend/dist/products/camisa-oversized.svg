@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustração de uma camisa oversized branca de mangas longas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9E2D7"/>
+      <stop offset="1" stop-color="#CDC1B0"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FBFAF6"/>
+      <stop offset="0.55" stop-color="#F4F1EA"/>
+      <stop offset="1" stop-color="#E3DED2"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#3C342A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="166" cy="196" r="128" fill="#FCFAF5" opacity="0.5"/>
+  <path d="M0 818 Q 240 756 440 792 T 800 756 V1000 H0 Z" fill="#BBAE9B" opacity="0.28"/>
+  <g filter="url(#soft)">
+    <path d="M258 260 L176 304 L128 552 L196 572 L262 356 Z" fill="url(#cloth)"/>
+    <path d="M542 260 L624 304 L672 552 L604 572 L538 356 Z" fill="url(#cloth)"/>
+    <path d="M258 252 L376 222 L400 274 L424 222 L542 252 L558 782 Q400 816 242 782 Z" fill="url(#cloth)"/>
+    <path d="M376 222 L400 274 L424 222 L462 238 L400 306 L338 238 Z" fill="#E8E2D6"/>
+    <path d="M400 306 L400 780" stroke="#C0B7A7" stroke-width="3" opacity="0.7"/>
+    <path d="M338 238 L360 300 M462 238 L440 300" stroke="#C0B7A7" stroke-width="3" opacity="0.55"/>
+    <path d="M242 756 Q400 790 558 756" fill="none" stroke="#C0B7A7" stroke-width="3" opacity="0.55"/>
+    <path d="M128 532 L192 550 M672 532 L608 550" stroke="#C0B7A7" stroke-width="3" opacity="0.5"/>
+    <g fill="#9E917C">
+      <circle cx="400" cy="348" r="6"/>
+      <circle cx="400" cy="442" r="6"/>
+      <circle cx="400" cy="536" r="6"/>
+      <circle cx="400" cy="630" r="6"/>
+      <circle cx="400" cy="724" r="6"/>
+    </g>
+    <rect x="288" y="384" width="70" height="82" rx="4" fill="none" stroke="#C0B7A7" stroke-width="3" opacity="0.75"/>
+    <path d="M288 400 L358 400" stroke="#C0B7A7" stroke-width="2" opacity="0.55"/>
+    <path d="M268 300 Q262 540 266 760 M532 300 Q538 540 534 760" stroke="#D5CCBC" stroke-width="2" opacity="0.5" fill="none"/>
+  </g>
+  <text x="400" y="952" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#3C342A" opacity="0.42">MARIÁ</text>
+</svg>

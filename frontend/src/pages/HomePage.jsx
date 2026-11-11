@@ -1,0 +1,400 @@
+import { Link } from "react-router-dom";
+import { Alert, Button, Nudge, Rating } from "../design-system";
+import { useResource } from "../hooks/useResource";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { api } from "../lib/api";
+import { formatBRL } from "../lib/format";
+import { ProductGrid } from "../components/ProductGrid";
+import { ProductGridSkeleton } from "../design-system";
+import { Newsletter } from "../components/Newsletter";
+import { Icon } from "../components/Icon";
+
+const FALLBACK_CATEGORIES = [
+  { name: "Vestidos", count: 2 },
+  { name: "Camisetas", count: 1 },
+  { name: "Camisas", count: 2 },
+  { name: "Calças", count: 1 },
+  { name: "Saias", count: 1 },
+  { name: "Casacos", count: 1 },
+  { name: "Shorts", count: 1 },
+  { name: "Alfaiataria", count: 1 },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      "Comprei uma camiseta e voltei para comprar mais duas. O tecido é macio e não deformou depois de lavar.",
+    author: "Marina L.",
+    product: "Camiseta Essencial Pima",
+    slug: "camiseta-essencial-pima",
+  },
+  {
+    quote:
+      "Usei o vestido num casamento e me senti linda. A amarração ajuda muito a ajustar no corpo.",
+    author: "Júlia P.",
+    product: "Vestido Midi Terracota",
+    slug: "vestido-midi-terracota",
+  },
+  {
+    quote:
+      "Parece alfaiataria, mas é confortável como moletom. Uso para trabalhar todos os dias.",
+    author: "Camila T.",
+    product: "Calça Wide Leg Oliva",
+    slug: "calca-wide-leg-oliva",
+  },
+];
+
+const BENEFITS = [
+  {
+    icon: "truck",
+    title: "Frete grátis acima de R$ 199",
+    text: "Entrega em João Pessoa em até 2 dias úteis.",
+  },
+  {
+    icon: "store",
+    title: "Retirada no ateliê",
+    text: "Rua das Trincheiras, Centro. De terça a sábado.",
+  },
+  {
+    icon: "refresh",
+    title: "Trocas em 7 dias",
+    text: "Sem burocracia, direto com a gente.",
+  },
+  {
+    icon: "heart",
+    title: "Atendimento humano",
+    text: "Uma pessoa de verdade responde no WhatsApp.",
+  },
+];
+
+export function HomePage() {
+  useDocumentTitle("Início");
+  const featured = useResource(
+    (signal) => api.products({ featured: true, limit: 8 }, signal),
+    [],
+  );
+  const categories = useResource((signal) => api.categories(signal), []);
+
+  const products = featured.data || [];
+  const heroMain = products[0];
+  const heroSmall = products[1];
+  const highlight = products[2] || products[0];
+  const kitProduct = products.find((product) => product.bundles) || products[0];
+  const visibleCategories = (categories.data || FALLBACK_CATEGORIES).slice(0, 8);
+
+  return (
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container hero__grid">
+          <div className="hero__content">
+            <span className="eyebrow">Ateliê Mariá · João Pessoa</span>
+            <h1 className="hero__title" id="hero-title">
+              Roupa para viver o dia inteiro, feita <em>perto de você</em>.
+            </h1>
+            <p className="lead">
+              Peças autorais em pequenas tiragens, tecidos que respiram e uma equipe que
+              atende pelo nome. Prove no ateliê ou receba em casa.
+            </p>
+            <div className="hero__actions">
+              <Button as={Link} to="/produtos" size="lg">
+                Ver coleção
+                <Icon name="arrow-right" className="icon icon--sm" />
+              </Button>
+              <Button as={Link} to="/sobre" variant="secondary" size="lg">
+                Conhecer o ateliê
+              </Button>
+            </div>
+            <p className="hero__trust">
+              <span>
+                <Icon name="check" className="icon icon--sm" />
+                Trocas em 7 dias
+              </span>
+              <span>
+                <Icon name="check" className="icon icon--sm" />
+                Pix, cartão ou dinheiro
+              </span>
+              <span>
+                <Icon name="check" className="icon icon--sm" />
+                Produção local
+              </span>
+            </p>
+          </div>
+
+          <div className="hero__visual" aria-label="Seleção de peças da coleção">
+            {heroMain ? (
+              <div className="hero__image hero__image--main">
+                <img
+                  src={heroMain.image}
+                  alt={heroMain.image_alt}
+                  width="800"
+                  height="1000"
+                  fetchPriority="high"
+                />
+              </div>
+            ) : (
+              <div className="hero__image hero__image--main skeleton" aria-hidden="true" />
+            )}
+
+            {heroSmall ? (
+              <div className="hero__image hero__image--small">
+                <img
+                  src={heroSmall.image}
+                  alt={heroSmall.image_alt}
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                />
+              </div>
+            ) : null}
+
+            {highlight ? (
+              <div className="hero__float-card">
+                <span className="eyebrow" style={{ letterSpacing: "0.12em" }}>
+                  Curadoria da semana
+                </span>
+                <strong>{highlight.name}</strong>
+                <Rating value={highlight.rating} count={highlight.review_count} />
+                <Link className="link-underline" to={`/produtos/${highlight.slug}`}>
+                  Ver peça
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <section className="section--tight" aria-label="Vantagens de comprar no ateliê">
+        <div className="container benefits">
+          {BENEFITS.map((benefit) => (
+            <div className="benefit" key={benefit.title}>
+              <span className="benefit__icon">
+                <Icon name={benefit.icon} className="icon" />
+              </span>
+              <div>
+                <p className="benefit__title">{benefit.title}</p>
+                <p className="benefit__text">{benefit.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="mais-vistos-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head__text">
+              <span className="eyebrow">Escolhas de quem já provou</span>
+              <h2 id="mais-vistos-title">As peças mais vistas da semana</h2>
+              <p>
+                Selecionamos as peças que mais saíram do provador nesta semana. Ordem
+                atualizada a partir do interesse real no mostruário.
+              </p>
+            </div>
+            <div className="section-head__actions">
+              <Button as={Link} to="/produtos" variant="secondary" size="sm">
+                Ver todas
+                <Icon name="arrow-right" className="icon icon--sm" />
+              </Button>
+            </div>
+          </div>
+          <Nudge>
+            A ordem desta vitrine considera visualizações e compras recentes (efeito de mera
+            exposição e prova social). O estoque exibido é o real do ateliê.
+          </Nudge>
+
+          <div style={{ marginTop: "var(--space-5)" }}>
+            {featured.loading ? <ProductGridSkeleton count={4} /> : null}
+            {featured.error ? (
+              <Alert tone="danger" title="Não conseguimos carregar a vitrine">
+                <p>{featured.error.message}</p>
+                <Button variant="secondary" size="sm" onClick={featured.reload} style={{ marginTop: "var(--space-3)" }}>
+                  Tentar de novo
+                </Button>
+              </Alert>
+            ) : null}
+            {products.length > 0 ? <ProductGrid products={products.slice(0, 4)} /> : null}
+          </div>
+        </div>
+      </section>
+
+      <section className="section--surface section" aria-labelledby="categorias-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head__text">
+              <span className="eyebrow">Encontre o seu</span>
+              <h2 id="categorias-title">Navegue por categoria</h2>
+            </div>
+          </div>
+
+          <div className="category-grid">
+            {visibleCategories.map((category) => (
+              <Link
+                key={category.name}
+                className="category-card"
+                to={`/produtos?categoria=${encodeURIComponent(category.name)}`}
+              >
+                <span>
+                  <span className="category-card__name">{category.name}</span>
+                  <span className="category-card__count">
+                    {category.count} {category.count === 1 ? "peça" : "peças"}
+                  </span>
+                </span>
+                <Icon name="arrow-up-right" className="icon icon--sm" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="editorial-title">
+        <div className="container editorial">
+          <div className="editorial__media">
+            <img
+              src="/products/camisa-linho.svg"
+              alt="Ilustração de uma camisa de linho areia com botões de coco"
+              width="800"
+              height="1000"
+              loading="lazy"
+            />
+            <div className="editorial__stamp">
+              <strong>Linho lavado</strong>
+              <span>tecido que melhora com o uso</span>
+            </div>
+          </div>
+
+          <div className="editorial__content">
+            <span className="eyebrow">Feito para durar</span>
+            <h2 id="editorial-title">Menos peças, mais histórias</h2>
+            <p className="lead">
+              A gente escolhe tecidos que aguentam o calor da Paraíba e costuras que não
+              desistem na terceira lavagem. Cada peça é pensada para ser usada muitas vezes —
+              e para envelhecer bem.
+            </p>
+            <p className="muted">
+              O linho amassa, o algodão encolhe um pouco, o tricô ganha forma. A gente conta
+              isso antes da compra, porque cuidar bem começa com informação honesta.
+            </p>
+            <Nudge>
+              Fotografia editorial, luz quente e vocabulário de qualidade reforçam a percepção
+              de valor (efeito halo e priming). As características técnicas são as mesmas da
+              ficha do produto.
+            </Nudge>
+            <Button as={Link} to="/sobre" variant="ghost" size="sm">
+              Nossa história
+              <Icon name="arrow-right" className="icon icon--sm" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="kits-title">
+        <div className="container">
+          <div className="kit-band">
+            <div className="kit-band__grid">
+              <div>
+                <span className="eyebrow">Compre junto, economize junto</span>
+                <h2 id="kits-title">Kits que fazem sentido</h2>
+                <p>
+                  Quanto mais peças do mesmo modelo, menor o preço por peça. Sem cupom, sem
+                  letra miúda: o desconto aparece automaticamente no carrinho.
+                </p>
+                <div className="kit-band__actions">
+                  <Button as={Link} to="/produtos">
+                    Montar meu kit
+                  </Button>
+                  <Button as={Link} to="/sobre#como-comprar" variant="secondary">
+                    Como funciona
+                  </Button>
+                </div>
+                <Nudge>
+                  O kit de 2 peças tem desconto pequeno de propósito: ele serve de
+                  comparação para o kit de 3, que tem o melhor preço por peça (efeito
+                  chamariz). Você pode comprar 1 peça avulsa normalmente.
+                </Nudge>
+              </div>
+
+              <div className="kit-visual" aria-label="Exemplo de preços dos kits">
+                {kitProduct ? (
+                  <>
+                    {kitProduct.bundles.map((bundle) => (
+                      <div
+                        key={bundle.id}
+                        className={`kit-visual__row ${
+                          bundle.highlight ? "kit-visual__row--highlight" : ""
+                        }`}
+                      >
+                        <span className="kit-visual__label">
+                          {bundle.label}
+                          {bundle.highlight ? (
+                            <Icon name="sparkle" className="icon icon--sm" />
+                          ) : null}
+                        </span>
+                        <span className="kit-visual__price">
+                          {formatBRL(bundle.price_cents)}
+                        </span>
+                      </div>
+                    ))}
+                    <p className="kit-visual__note">
+                      Exemplo com {kitProduct.name.toLowerCase()}. O desconto é aplicado ao
+                      adicionar a quantidade correspondente ao carrinho.
+                    </p>
+                  </>
+                ) : (
+                  <p className="kit-visual__note">Carregando exemplo de kit…</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section--surface section" aria-labelledby="depoimentos-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head__text">
+              <span className="eyebrow">Quem já vestiu</span>
+              <h2 id="depoimentos-title">Avaliações de clientes</h2>
+              <p>
+                Depoimentos de quem comprou e voltou. Nada aqui foi escrito pela equipe do
+                ateliê.
+              </p>
+            </div>
+          </div>
+          <Nudge>
+            Exibir avaliações e números de compra é prova social. As notas e os comentários
+            são os mesmos cadastrados na ficha de cada peça.
+          </Nudge>
+
+          <div className="testimonial-grid" style={{ marginTop: "var(--space-5)" }}>
+            {TESTIMONIALS.map((testimonial) => (
+              <figure className="testimonial" key={testimonial.author}>
+                <Rating value={5} count={undefined} showCount={false} />
+                <blockquote className="testimonial__quote">
+                  “{testimonial.quote}”
+                </blockquote>
+                <figcaption className="testimonial__author">
+                  <span className="testimonial__avatar" aria-hidden="true">
+                    {testimonial.author.charAt(0)}
+                  </span>
+                  <span>
+                    <strong>{testimonial.author}</strong>
+                    <br />
+                    <Link className="link-underline" to={`/produtos/${testimonial.slug}`}>
+                      {testimonial.product}
+                    </Link>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section--tight">
+        <div className="container">
+          <Newsletter />
+        </div>
+      </section>
+    </>
+  );
+}

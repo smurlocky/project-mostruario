@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustração de uma camisa de linho areia com botões e bolso frontal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBE2D2"/>
+      <stop offset="1" stop-color="#CFBEA4"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#F1E6D2"/>
+      <stop offset="0.55" stop-color="#E1D2B8"/>
+      <stop offset="1" stop-color="#CBB89A"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#43311E" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="168" cy="208" r="132" fill="#F8F3EA" opacity="0.45"/>
+  <path d="M0 820 Q 240 760 440 796 T 800 760 V1000 H0 Z" fill="#BFA987" opacity="0.28"/>
+  <g filter="url(#soft)">
+    <path d="M274 262 L196 306 L152 532 L214 552 L276 356 Z" fill="url(#cloth)"/>
+    <path d="M526 262 L604 306 L648 532 L586 552 L524 356 Z" fill="url(#cloth)"/>
+    <path d="M274 256 L382 226 L400 268 L418 226 L526 256 L540 770 Q400 802 260 770 Z" fill="url(#cloth)"/>
+    <path d="M382 226 L400 268 L418 226 L448 238 L400 296 L352 238 Z" fill="#D6C3A4"/>
+    <path d="M400 296 L400 768" stroke="#B9A17B" stroke-width="3" opacity="0.65"/>
+    <path d="M352 238 L368 292 M448 238 L432 292" stroke="#B9A17B" stroke-width="3" opacity="0.5"/>
+    <path d="M276 520 Q400 545 524 520" stroke="#B9A17B" stroke-width="2" opacity="0.35" fill="none"/>
+    <path d="M276 744 Q400 770 524 744" stroke="#B9A17B" stroke-width="3" opacity="0.55" fill="none"/>
+    <path d="M152 512 L206 530 M648 512 L594 530" stroke="#B9A17B" stroke-width="3" opacity="0.5"/>
+    <g fill="#8E6F47">
+      <circle cx="400" cy="338" r="6"/>
+      <circle cx="400" cy="430" r="6"/>
+      <circle cx="400" cy="522" r="6"/>
+      <circle cx="400" cy="614" r="6"/>
+      <circle cx="400" cy="706" r="6"/>
+    </g>
+    <rect x="298" y="376" width="66" height="76" rx="4" fill="none" stroke="#B9A17B" stroke-width="3" opacity="0.7"/>
+    <path d="M298 390 L364 390" stroke="#B9A17B" stroke-width="2" opacity="0.5"/>
+    <path d="M290 300 Q286 520 288 748" stroke="#C4AE8C" stroke-width="2" opacity="0.4" fill="none"/>
+    <path d="M510 300 Q514 520 512 748" stroke="#C4AE8C" stroke-width="2" opacity="0.4" fill="none"/>
+  </g>
+  <text x="400" y="952" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#43311E" opacity="0.42">MARIÁ</text>
+</svg>
