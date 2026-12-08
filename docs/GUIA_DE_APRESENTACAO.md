@@ -2,7 +2,8 @@
 
 Roteiro para uma apresentação de estudante, com duração sugerida de **8 a 10 minutos**,
 mais perguntas. A ideia é explicar o problema, mostrar a aplicação funcionando e conectar
-as decisões de interface com os conceitos estudados: WCAG 2.2 e vieses comportamentais.
+as decisões de interface com os conceitos estudados: WCAG 2.2 e vieses comportamentais das
+Unidades II e III.
 
 > **Frase de abertura sugerida:** “Este é o Ateliê Mariá, um mostruário digital fictício
 > de moda autoral em João Pessoa. Eu construí uma loja pequena, mas com decisões de
@@ -112,14 +113,25 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 
 **Conteúdo**
 
-- 11 dos 16 cards do baralho aparecem de forma deliberada.
-- 5 não foram usados de propósito.
+- Unidade II: 11 cards aplicados, 1 parcial e 4 não usados.
+- Unidade III: 6 cards aplicados, 2 parciais e 2 não usados.
 - Toda técnica relevante tem um contrapeso de transparência.
 
 **O que dizer**
 
-> “Não tentei usar todos os 16 vieses. Alguns seriam manipuladores ou não fariam sentido
-> para uma loja pequena. Usei 11, e para cada um existe uma explicação ou um limite.”
+> “Avaliei os cards das Unidades II e III com os mesmos critérios. Usei os que ajudam a
+> explicar ou organizar a experiência; deixei de fora os que pressionariam a pessoa.”
+
+### Unidade III no protótipo
+
+- Use o seletor no topo para alternar entre **Base**, **Unidade II** e **Unidade III**. A
+  terceira opção acumula as duas unidades anteriores.
+- **Blocamento:** formulário em três etapas nomeadas e resumo do pedido ao lado.
+- **Espaçamento:** itens e valores reaparecem no checkout para conferência.
+- **Von Restorff:** uma peça aparece na curadoria da semana, sem esconder a coleção.
+- **Dunning–Kruger:** popularidade de tamanho não é tratada como recomendação pessoal.
+- **Unidade:** quantidade começa em 1 e fica livre para ajuste.
+- **Porta na cara e competição:** não aplicados; não usamos recusa, ranking ou status para pressionar.
 
 ### Slide 7 — Três vieses em detalhe (1 min 30 s)
 
@@ -267,13 +279,13 @@ Legenda: **Sim** = usado de forma deliberada; **Não** = evitado de propósito;
 
 ### Contagem para falar em voz alta
 
-> “Usei 11 vieses de forma deliberada, um de forma parcial e deixei 4 de fora. Os que
-> ficaram de fora são justamente os que poderiam gerar pressão social, promessa falsa ou
-> personalização opaca.”
+> “Na Unidade II, 11 cards foram aplicados, um parcialmente e quatro ficaram de fora. Na
+> Unidade III, seis foram aplicados, dois parcialmente e dois ficaram de fora. Competição e
+> porta na cara não entram porque usariam status ou recusa como pressão.”
 
 ### Técnicas complementares (não são cards do baralho)
 
-- **Escassez honesta:** “restam X unidades” com estoque real.
+- **Escassez honesta:** quantidade disponível com estoque real e linguagem neutra.
 - **Aversão à perda:** barra de frete grátis mostrando quanto falta.
 - **Reciprocidade:** newsletter com conteúdo útil e aviso de uso do e-mail.
 

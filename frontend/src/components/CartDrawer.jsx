@@ -3,8 +3,10 @@ import { Button, Dialog, Nudge, ProgressBar, QuantityStepper } from "../design-s
 import { useCart } from "../context/CartContext";
 import { formatBRL } from "../lib/format";
 import { Icon } from "./Icon";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 
 export function CartDrawer() {
+  const { hasUnit2 } = usePrototypeVersion();
   const {
     items,
     drawerOpen,
@@ -50,7 +52,7 @@ export function CartDrawer() {
         </div>
       ) : (
         <div className="cart">
-          <div
+          {hasUnit2 ? <div
             className={`shipping-note ${
               missingForFreeShippingCents === 0 ? "shipping-note--success" : ""
             }`}
@@ -73,7 +75,7 @@ export function CartDrawer() {
                 </span>
               </>
             )}
-          </div>
+          </div> : null}
 
           {nextComboTier ? (
             <div className="cart-item__offer">
@@ -157,10 +159,10 @@ export function CartDrawer() {
               <span>Total</span>
               <span>{formatBRL(totalCents)}</span>
             </div>
-            <p className="field__hint">
+          {hasUnit2 ? <p className="field__hint">
               Você acumula <strong>{formatBRL(cashbackCents)}</strong> de crédito na próxima
               compra.
-            </p>
+          </p> : null}
             <Nudge>
               O desconto por peças diferentes é aplicado automaticamente sobre o subtotal e
               aparece em reais para facilitar a comparação (contabilidade mental e efeito

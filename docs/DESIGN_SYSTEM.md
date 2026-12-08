@@ -13,6 +13,8 @@ campos, avisos, preços, avaliações e switches com o código e os estados reai
    `Rating`) expõem a técnica usada.
 4. **Poucas peças, bem cuidadas.** A paleta e a escala tipográfica são pequenas de
    propósito.
+5. **Versões comparáveis.** O seletor no topo mantém a escolha entre Base, Unidade II e
+   Unidade III, permitindo comparar as camadas sem perder a rota atual.
 
 ## Arquivos
 
@@ -141,7 +143,7 @@ os demais usam `role="status"`.
 
 ### Badge
 
-Tons: `neutral`, `accent`, `sale`, `outline`, `success`. Usado para “Últimas unidades”,
+Tons: `neutral`, `accent`, `sale`, `outline`, `success`. Usado para estoque disponível,
 “Mais vendida”, percentual de desconto e “Novo”.
 
 ### PriceTag
@@ -176,8 +178,8 @@ associado e estado visível. Usado nas preferências de acessibilidade.
 </Nudge>
 ```
 
-Só aparece quando o modo transparência está ativo. Explica a técnica de persuasão ao lado
-do elemento que a usa.
+Só aparece quando o modo transparência está ativo e a versão selecionada inclui a unidade
+do card. Explica a técnica de persuasão ao lado do elemento que a usa.
 
 ### ProgressBar, Skeleton e ProductGridSkeleton
 

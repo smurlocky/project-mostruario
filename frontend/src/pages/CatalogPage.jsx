@@ -6,6 +6,7 @@ import { Icon } from "../components/Icon";
 import { useResource } from "../hooks/useResource";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api } from "../lib/api";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 
 const SORT_OPTIONS = [
   { value: "relevancia", label: "Mais relevantes" },
@@ -15,16 +16,20 @@ const SORT_OPTIONS = [
   { value: "avaliacao", label: "Melhor avaliadas" },
 ];
 
-function normalizeSort(value) {
-  return SORT_OPTIONS.some((option) => option.value === value) ? value : "relevancia";
+function normalizeSort(value, hasUnit2) {
+  const allowed = SORT_OPTIONS.filter((option) => hasUnit2 || option.value !== "relevancia");
+  return allowed.some((option) => option.value === value)
+    ? value
+    : hasUnit2 ? "relevancia" : "novidades";
 }
 
 export function CatalogPage() {
   useDocumentTitle("Coleção");
+  const { hasUnit2 } = usePrototypeVersion();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const category = searchParams.get("categoria") || "Todos";
-  const sort = normalizeSort(searchParams.get("ordenar"));
+  const sort = normalizeSort(searchParams.get("ordenar"), hasUnit2);
   const searchParam = searchParams.get("busca") || "";
   const [searchValue, setSearchValue] = useState(searchParam);
 
@@ -82,7 +87,8 @@ export function CatalogPage() {
   }
 
   const categoryList = [{ name: "Todos", count: null }, ...(categories.data || [])];
-  const hasFilters = category !== "Todos" || Boolean(searchParam) || sort !== "relevancia";
+  const defaultSort = hasUnit2 ? "relevancia" : "novidades";
+  const hasFilters = category !== "Todos" || Boolean(searchParam) || sort !== defaultSort;
 
   return (
     <>
@@ -94,10 +100,10 @@ export function CatalogPage() {
             Peças em pequenas tiragens para o calor de João Pessoa. Filtre por categoria,
             busque por tecido e escolha no seu tempo.
           </p>
-          <Nudge>
+            {hasUnit2 ? <Nudge>
             A ordenação “Mais relevantes” combina peças em destaque e as mais vistas na
             semana (mera exposição + prova social). Você pode trocar a ordem quando quiser.
-          </Nudge>
+            </Nudge> : null}
         </div>
       </header>
 
@@ -189,7 +195,7 @@ export function CatalogPage() {
                   updateParam("ordenar", event.target.value, "relevancia")
                 }
               >
-                {SORT_OPTIONS.map((option) => (
+                {SORT_OPTIONS.filter((option) => hasUnit2 || option.value !== "relevancia").map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>

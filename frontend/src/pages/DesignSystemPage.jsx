@@ -185,7 +185,7 @@ export function DesignSystemPage() {
                 <Badge>Neutro</Badge>
                 <Badge tone="sale">-26%</Badge>
                 <Badge tone="new">Novo</Badge>
-                <Badge tone="stock">Últimas 3</Badge>
+                <Badge tone="stock">Estoque: 3</Badge>
                 <Badge tone="success">Economia</Badge>
                 <Badge tone="accent">Curadoria</Badge>
                 <Badge tone="outline">Esgotada</Badge>

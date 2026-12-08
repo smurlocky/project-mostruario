@@ -4,6 +4,7 @@ import { Button, Dialog } from "../design-system";
 import { useCart } from "../context/CartContext";
 import { Icon } from "./Icon";
 import { PromoBar } from "./PromoBar";
+import { PrototypeVersionSwitcher } from "./PrototypeVersionSwitcher";
 
 const NAV_ITEMS = [
   { to: "/produtos", label: "Coleção", end: false },
@@ -74,6 +75,9 @@ export function Header({ onOpenAccessibility }) {
               <Icon name="menu" />
             </button>
           </div>
+        </div>
+        <div className="site-header__version-row">
+          <PrototypeVersionSwitcher />
         </div>
       </header>
 

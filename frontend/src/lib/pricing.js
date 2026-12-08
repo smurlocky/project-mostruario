@@ -95,7 +95,12 @@ export function summarizeItems(items, config = {}) {
   const threshold = config.freeShippingThresholdCents ?? FREE_SHIPPING_THRESHOLD_CENTS;
   const flatShipping = config.flatShippingCents ?? FLAT_SHIPPING_CENTS;
   const cashbackPercent = config.cashbackPercent ?? CASHBACK_PERCENT;
-  const tiers = config.comboTiers?.length ? config.comboTiers : COMBO_TIERS;
+  const combosEnabled = config.enableCombos !== false;
+  const tiers = !combosEnabled
+    ? []
+    : config.comboTiers?.length
+      ? config.comboTiers
+      : COMBO_TIERS;
   const maxComboDiscountCents =
     config.maxComboDiscountCents ?? MAX_COMBO_DISCOUNT_CENTS;
 
@@ -104,13 +109,15 @@ export function summarizeItems(items, config = {}) {
     0,
   );
   const distinctCount = new Set(items.map((item) => item.productId)).size;
-  const comboPercent = comboPercentFor(distinctCount, tiers);
-  const discountCents = computeComboDiscount(
-    subtotalCents,
-    distinctCount,
-    tiers,
-    maxComboDiscountCents,
-  );
+  const comboPercent = combosEnabled ? comboPercentFor(distinctCount, tiers) : 0;
+  const discountCents = combosEnabled
+    ? computeComboDiscount(
+        subtotalCents,
+        distinctCount,
+        tiers,
+        maxComboDiscountCents,
+      )
+    : 0;
   const afterDiscountCents = subtotalCents - discountCents;
   const shippingCents = afterDiscountCents >= threshold ? 0 : flatShipping;
   const totalCents = afterDiscountCents + shippingCents;
@@ -133,7 +140,7 @@ export function summarizeItems(items, config = {}) {
     comboPercent,
     comboTiers: tiers,
     maxComboDiscountCents,
-    nextComboTier: nextComboTier(distinctCount, tiers),
+    nextComboTier: combosEnabled ? nextComboTier(distinctCount, tiers) : null,
     missingForFreeShippingCents,
     freeShippingProgress,
     freeShippingThresholdCents: threshold,

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { summarizeItems } from "../lib/pricing";
 import { useStore } from "./StoreContext";
 import { useToast } from "./ToastContext";
+import { usePrototypeVersion } from "./PrototypeVersionContext";
 
 const STORAGE_KEY = "maria:cart";
 const CartContext = createContext(null);
@@ -34,6 +35,7 @@ function loadItems() {
 
 export function CartProvider({ children }) {
   const store = useStore();
+  const { hasUnit2 } = usePrototypeVersion();
   const { notify } = useToast();
   const [items, setItems] = useState(loadItems);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -124,11 +126,12 @@ export function CartProvider({ children }) {
       summarizeItems(items, {
         freeShippingThresholdCents: store.free_shipping_threshold_cents,
         flatShippingCents: store.flat_shipping_cents,
-        cashbackPercent: store.cashback_percent,
+        cashbackPercent: hasUnit2 ? store.cashback_percent : 0,
         comboTiers: store.combo_tiers,
         maxComboDiscountCents: store.max_combo_discount_cents,
+        enableCombos: hasUnit2,
       }),
-    [items, store],
+    [items, store, hasUnit2],
   );
 
   const value = useMemo(

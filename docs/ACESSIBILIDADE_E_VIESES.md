@@ -1,7 +1,7 @@
 # Acessibilidade e vieses comportamentais
 
 Este documento registra como o projeto aplica o guia **WCAG 2.2 / ABNT NBR 17225** e os
-**vieses comportamentais** estudados na Unidade II. A regra central é simples: nenhuma
+**vieses comportamentais** estudados nas Unidades II e III. A regra central é simples: nenhuma
 técnica de persuasão pode depender de informação falsa, pressão oculta ou barreira de
 acessibilidade.
 
@@ -110,7 +110,7 @@ aplicar apenas as que podem ser explicadas e auditadas.
 | --- | --- | --- | --- |
 | **Ancoragem** | preço anterior riscado ao lado do atual | cards, produto, carrinho | nota diz que é o preço praticado antes da campanha, não valor inflado |
 | **Prova social** | avaliações com autor e data, média, “mais escolhido”, compras na semana | home, produto, “mais escolhido” | comentários na íntegra; selo explicado; dados vêm dos pedidos do ateliê |
-| **Escassez honesta** | “restam X unidades” e “últimas unidades” | produto, cards | usa o estoque real do banco, decrementado a cada pedido; sem contador falso |
+| **Escassez honesta** | quantidade disponível baseada no estoque | produto, cards | usa o estoque real do banco, decrementado a cada pedido; sem contador falso |
 | **Efeito chamariz** | combo de 2 peças diferentes com 3% ao lado do combo de 3 peças diferentes com 15%; no carrinho, oferta de combo com a economia exata | página de produto, carrinho, checkout, faixa de combos | nota explica a comparação; avulso continua disponível; desconto calculado no servidor |
 | **Contabilidade mental** | cashback de 5% em reais e economia incremental ao adicionar uma peça diferente | produto, carrinho, checkout, pedido | valores calculados no servidor; cashback é apresentado como crédito futuro |
 | **Efeito padrão** | primeira cor pré-selecionada; entrega como opção inicial | produto, checkout | nota avisa; todas as cores têm o mesmo preço; retirada é alternativa |
@@ -120,6 +120,47 @@ aplicar apenas as que podem ser explicadas e auditadas.
 | **Aversão à perda** | frete grátis acima de R$ 199 | carrinho e checkout | barra mostra quanto falta e o valor é calculado sem esconder o frete |
 | **Halo/priming** | texto editorial sobre linho, algodão e produção local | home, sobre | conteúdo informativo, sem promessa de benefício não comprovado |
 | **Reciprocidade** | newsletter com conteúdo útil e sem spam | rodapé, home | aviso de uso do e-mail e possibilidade de sair |
+
+## Unidade III — decisões de aplicação
+
+Os cards novos foram avaliados com os mesmos critérios de acessibilidade, autonomia e
+transparência. Aplicamos os que ajudam a organizar ou explicar a experiência; não usamos
+pressão social, culpa ou escolhas de quantidade que incentivem comprar além do necessário.
+
+| Card | Decisão e aplicação | Onde aparece | Contrapeso |
+| --- | --- | --- | --- |
+| **Blocamento** | checkout agrupado em contato, entrega e pagamento, com etapas numeradas | `CheckoutPage.jsx` | três grupos visíveis; resumo do pedido permanece ao lado |
+| **Espaçamento** | detalhes do produto reaparecem no resumo do checkout, em contexto de conferência | `CheckoutPage.jsx` | apenas dados úteis (nome, tamanho, cor e valores), sem repetir chamadas de venda |
+| **Usabilidade estética** | identidade visual consistente e componentes com estados acessíveis | design system, todas as rotas | estética não é tratada como prova de facilidade; foco, rótulos e controles continuam explícitos |
+| **Von Restorff** | uma peça recebe destaque na curadoria da semana | home | a coleção completa permanece disponível; destaque não esconde outras opções |
+| **Dunning–Kruger** | indicação de tamanho popular é acompanhada de orientação para consultar caimento e medidas | página de produto | popularidade não é apresentada como recomendação individual; alternativa de atendimento humano |
+| **Porta na cara** | não aplicado | — | não fazemos oferta exagerada seguida de downsell para aproveitar a recusa |
+| **Fala fácil** | frases diretas e instruções curtas nos pontos de escolha | produto e checkout | termos da interface descrevem ações e custos; detalhes continuam disponíveis |
+| **Negatividade** | estoque baixo é descrito como quantidade disponível, sem “restam apenas” | cards e página de produto | informação factual permanece; sem linguagem alarmista ou ocultação de indisponibilidade |
+| **Competição** | não aplicado | — | sem rankings de clientes, comparação entre pessoas ou pressão por status |
+| **Unidade** | quantidade inicial é 1, com controle livre para alterar | página de produto e carrinho | sem pacotes ou metas de quantidade pré-selecionados; estoque define o limite real |
+
+### Compromissos adicionais da Unidade III
+
+- Uma informação de popularidade não substitui orientação individual de tamanho.
+- A comunicação de estoque não usa urgência emocional; os números continuam vindo do banco.
+- Nenhum card justifica ocultar custos, reduzir alternativas ou dificultar a recusa.
+- A curadoria destaca uma peça, mas não substitui a navegação completa nem a ordenação do catálogo.
+
+## Seletor de versões do protótipo
+
+O seletor no topo alterna entre três estados e salva a escolha em
+`localStorage` (`maria:prototype-version`):
+
+| Versão | Camadas ativas |
+| --- | --- |
+| **Base** | sem os cards da Unidade II ou III; sem preço de referência, avaliações em destaque, combos progressivos, cashback promocional ou opções pré-selecionadas de cor e entrega |
+| **Unidade II** | efeitos e contrapesos documentados para a Unidade II |
+| **Unidade III** | Unidade II mais os ajustes e explicações da Unidade III |
+
+A escolha também é enviada no checkout. Na versão base, o servidor não aplica desconto de
+combo nem cashback; nas versões II e III, mantém as regras atuais. Assim, o total mostrado
+na tela continua igual ao total registrado no pedido.
 
 ### Regras éticas adotadas
 

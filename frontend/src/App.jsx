@@ -7,6 +7,7 @@ import { Header } from "./components/Header";
 import { SkipLink } from "./components/SkipLink";
 import { CartProvider } from "./context/CartContext";
 import { PreferencesProvider } from "./context/PreferencesContext";
+import { PrototypeVersionProvider } from "./context/PrototypeVersionContext";
 import { StoreProvider } from "./context/StoreContext";
 import { ToastProvider } from "./context/ToastContext";
 import { AboutPage } from "./pages/AboutPage";
@@ -88,11 +89,13 @@ export default function App() {
   return (
     <ToastProvider>
       <PreferencesProvider>
-        <StoreProvider>
-          <CartProvider>
-            <Shell />
-          </CartProvider>
-        </StoreProvider>
+        <PrototypeVersionProvider>
+          <StoreProvider>
+            <CartProvider>
+              <Shell />
+            </CartProvider>
+          </StoreProvider>
+        </PrototypeVersionProvider>
       </PreferencesProvider>
     </ToastProvider>
   );

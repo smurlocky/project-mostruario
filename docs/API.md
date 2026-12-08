@@ -207,6 +207,7 @@ Content-Type: application/json
     "state": "PB"
   },
   "shipping_method": "delivery",
+  "prototype_version": "unit3",
   "items": [
     {
       "product_id": 3,
@@ -220,6 +221,8 @@ Content-Type: application/json
 ```
 
 - `shipping_method`: `delivery` (padrão) ou `pickup`.
+- `prototype_version`: `base`, `unit2` ou `unit3`; padrão `unit3`. Na versão `base`, o
+  servidor não aplica descontos de combo nem cashback.
 - Em `pickup`, `address` pode ser omitido.
 - Itens duplicados (mesmo produto, tamanho e cor) são recusados.
 - Quantidade por item: 1 a 20; até 30 itens por pedido.

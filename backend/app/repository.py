@@ -277,7 +277,7 @@ def _order_out(connection: sqlite3.Connection, code: str) -> OrderOut:
         total_cents=row["total_cents"],
         cashback_cents=row["cashback_cents"],
         combo_pieces=combo_pieces,
-        combo_percent=combo_percent_for(combo_pieces),
+        combo_percent=combo_percent_for(combo_pieces) if row["discount_cents"] else 0,
         created_at=row["created_at"],
         items=[OrderItemOut(**dict(item)) for item in items],
         promo_ends_at=db.get_meta(connection, "promo_ends_at"),
@@ -340,7 +340,8 @@ def create_order(connection: sqlite3.Connection, payload: OrderIn) -> OrderOut:
         resolved.append((row, item, line_subtotal))
 
     distinct_products = len({item.product_id for item in payload.items})
-    discount = compute_combo_discount(subtotal, distinct_products)
+    uses_unit2 = payload.prototype_version in {"unit2", "unit3"}
+    discount = compute_combo_discount(subtotal, distinct_products) if uses_unit2 else 0
     line_discounts = allocate_discount(line_subtotals, discount)
 
     after_discount = subtotal - discount
@@ -354,7 +355,7 @@ def create_order(connection: sqlite3.Connection, payload: OrderIn) -> OrderOut:
         shipping = 0
 
     total = after_discount + shipping
-    cashback = int(round(total * (db.CASHBACK_PERCENT / 100)))
+    cashback = int(round(total * (db.CASHBACK_PERCENT / 100))) if uses_unit2 else 0
     address = _format_address(payload.address) if payload.address else "Retirada no ateliê"
     created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 

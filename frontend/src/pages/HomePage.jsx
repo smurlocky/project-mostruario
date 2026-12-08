@@ -10,6 +10,7 @@ import { ProductGrid } from "../components/ProductGrid";
 import { ProductGridSkeleton } from "../design-system";
 import { Newsletter } from "../components/Newsletter";
 import { Icon } from "../components/Icon";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 
 const FALLBACK_CATEGORIES = [
   { name: "Vestidos", count: 2 },
@@ -71,10 +72,15 @@ const BENEFITS = [
 
 export function HomePage() {
   useDocumentTitle("Início");
+  const { hasUnit2, hasUnit3 } = usePrototypeVersion();
   const store = useStore();
   const featured = useResource(
-    (signal) => api.products({ featured: true, limit: 8 }, signal),
-    [],
+    (signal) =>
+      api.products(
+        { ...(hasUnit2 ? { featured: true } : { sort: "novidades" }), limit: 8 },
+        signal,
+      ),
+    [hasUnit2],
   );
   const categories = useResource((signal) => api.categories(signal), []);
 
@@ -128,6 +134,28 @@ export function HomePage() {
                 Produção local
               </span>
             </p>
+            {highlight && hasUnit3 ? (
+              <div className="hero-highlight">
+                <Link className="hero-highlight__product" to={`/produtos/${highlight.slug}`}>
+                  <img
+                    src={highlight.image}
+                    alt={highlight.image_alt}
+                    width="800"
+                    height="1000"
+                    loading="eager"
+                  />
+                  <span className="hero-highlight__details">
+                    <span className="eyebrow">Destaque da Unidade III</span>
+                    <strong>{highlight.name}</strong>
+                    <span className="hero-highlight__link">Ver peça</span>
+                  </span>
+                </Link>
+                <Nudge minVersion="unit3">
+                  Uma peça recebe destaque na curadoria da semana (efeito Von Restorff).
+                  A coleção completa continua disponível em “Ver coleção”.
+                </Nudge>
+              </div>
+            ) : null}
           </div>
 
           <div className="hero__visual" aria-label="Seleção de peças da coleção">
@@ -157,21 +185,25 @@ export function HomePage() {
               </div>
             ) : null}
 
-            {highlight ? (
-              <div className="hero__float-card">
-                <span className="eyebrow" style={{ letterSpacing: "0.12em" }}>
-                  Curadoria da semana
-                </span>
-                <strong>{highlight.name}</strong>
-                <Rating value={highlight.rating} count={highlight.review_count} />
-                <Link className="link-underline" to={`/produtos/${highlight.slug}`}>
-                  Ver peça
-                </Link>
-              </div>
-            ) : null}
           </div>
         </div>
       </section>
+
+      {hasUnit3 ? (
+        <section className="unit3-overview" aria-labelledby="unit3-overview-title">
+          <div className="container unit3-overview__inner">
+            <div>
+              <span className="eyebrow">O que muda nesta versão</span>
+              <h2 id="unit3-overview-title">Unidade III: mais contexto nas escolhas</h2>
+            </div>
+            <ul className="unit3-overview__list">
+              <li><strong>Produto:</strong> orientação de tamanho e estoque em linguagem neutra.</li>
+              <li><strong>Checkout:</strong> contato, entrega e pagamento em três etapas numeradas.</li>
+              <li><strong>Vitrine:</strong> uma peça em destaque; o restante da coleção segue acessível.</li>
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section--tight" aria-label="Vantagens de comprar no ateliê">
         <div className="container benefits">
@@ -193,11 +225,12 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <div className="section-head__text">
-              <span className="eyebrow">Escolhas de quem já provou</span>
-              <h2 id="mais-vistos-title">As peças mais vistas da semana</h2>
+              <span className="eyebrow">{hasUnit2 ? "Escolhas de quem já provou" : "Coleção"}</span>
+              <h2 id="mais-vistos-title">{hasUnit2 ? "As peças mais vistas da semana" : "Conheça algumas peças"}</h2>
               <p>
-                Selecionamos as peças que mais saíram do provador nesta semana. Ordem
-                atualizada a partir do interesse real no mostruário.
+                {hasUnit2
+                  ? "Selecionamos as peças que mais saíram do provador nesta semana. Ordem atualizada a partir do interesse real no mostruário."
+                  : "Uma seleção da coleção para você conhecer com calma. Veja o mostruário completo quando quiser."}
               </p>
             </div>
             <div className="section-head__actions">
@@ -207,10 +240,10 @@ export function HomePage() {
               </Button>
             </div>
           </div>
-          <Nudge>
+          {hasUnit2 ? <Nudge>
             A ordem desta vitrine considera visualizações e compras recentes (efeito de mera
             exposição e prova social). O estoque exibido é o real do ateliê.
-          </Nudge>
+          </Nudge> : null}
 
           <div style={{ marginTop: "var(--space-5)" }}>
             {featured.loading ? <ProductGridSkeleton count={4} /> : null}
@@ -256,7 +289,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="editorial-title">
+      {hasUnit2 ? <section className="section" aria-labelledby="editorial-title">
         <div className="container editorial">
           <div className="editorial__media">
             <img
@@ -295,9 +328,9 @@ export function HomePage() {
             </Button>
           </div>
         </div>
-      </section>
+      </section> : null}
 
-      <section className="section" aria-labelledby="kits-title">
+      {hasUnit2 ? <section className="section" aria-labelledby="kits-title">
         <div className="container">
           <div className="kit-band">
             <div className="kit-band__grid">
@@ -357,9 +390,9 @@ export function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> : null}
 
-      <section className="section--surface section" aria-labelledby="depoimentos-title">
+      {hasUnit2 ? <section className="section--surface section" aria-labelledby="depoimentos-title">
         <div className="container">
           <div className="section-head">
             <div className="section-head__text">
@@ -399,7 +432,7 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> : null}
 
       <section className="section--tight">
         <div className="container">

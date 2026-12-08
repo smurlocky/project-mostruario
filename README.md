@@ -1,8 +1,8 @@
 # Ateliê Mariá — mostruário digital
 
 Protótipo funcional de uma loja/mostruário de roupas autorais de pequeno porte. O projeto
-foi construído a partir do guia **WCAG 2.2 / ABNT NBR 17225** e do baralho de **vieses
-comportamentais** da Unidade II, aplicando as duas coisas de forma explícita e auditável.
+foi construído a partir do guia **WCAG 2.2 / ABNT NBR 17225** e dos baralhos de **vieses
+comportamentais** das Unidades II e III, aplicando as diretrizes de forma explícita e auditável.
 
 > **Ficção de projeto.** “Ateliê Mariá”, o endereço, telefone, e-mail, avaliações e
 > depoimentos são fictícios. O checkout é uma simulação: nenhum pagamento é cobrado.
@@ -19,6 +19,8 @@ comportamentais** da Unidade II, aplicando as duas coisas de forma explícita e 
   principais — detalhes em [`docs/ACESSIBILIDADE_E_VIESES.md`](docs/ACESSIBILIDADE_E_VIESES.md).
 - Vieses comportamentais aplicados com transparência e um “modo transparência” que
   explica cada técnica na própria interface.
+- Seletor persistente entre a versão base, Unidade II e Unidade III (acumulada), para
+  comparar as camadas comportamentais durante a demonstração.
 - API documentada em [`docs/API.md`](docs/API.md) e disponível em Swagger.
 
 ## Stack
@@ -165,7 +167,7 @@ O seed é recriado, incluindo a data de término da promoção (7 dias após o p
 | --- | --- | --- |
 | Ancoragem | preço anterior riscado | explicação de que é o preço praticado antes da campanha |
 | Prova social | avaliações, “mais escolhido”, compras na semana | origem dos dados e comentários na íntegra |
-| Escassez honesta | “restam X unidades” | estoque real do ateliê, atualizado a cada pedido |
+| Escassez honesta | quantidade disponível sem linguagem alarmista | estoque real do ateliê, atualizado a cada pedido |
 | Efeito chamariz | combo de 2 peças diferentes (3%) ao lado do combo de 3 peças diferentes (15%) | nota explicando a comparação |
 | Contabilidade mental | cashback de 5% | valor em reais e aviso de que é crédito futuro |
 | Efeito padrão | primeira cor pré-selecionada | aviso e troca livre |

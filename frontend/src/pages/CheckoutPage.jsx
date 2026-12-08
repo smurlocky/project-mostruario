@@ -1,10 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, Button, Field, Nudge } from "../design-system";
 import { Icon } from "../components/Icon";
 import { useCart } from "../context/CartContext";
 import { useStore } from "../context/StoreContext";
 import { useToast } from "../context/ToastContext";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api, ApiError } from "../lib/api";
 import {
@@ -19,7 +20,7 @@ const INITIAL_FORM = {
   name: "",
   email: "",
   phone: "",
-  shippingMethod: "delivery",
+  shippingMethod: "",
   zip: "",
   street: "",
   number: "",
@@ -70,6 +71,7 @@ export function CheckoutPage() {
   const navigate = useNavigate();
   const { notify } = useToast();
   const store = useStore();
+  const { version, hasUnit2, hasUnit3 } = usePrototypeVersion();
   const {
     items,
     itemCount,
@@ -81,11 +83,27 @@ export function CheckoutPage() {
     itemKey,
   } = useCart();
 
-  const [form, setForm] = useState(INITIAL_FORM);
+  const [form, setForm] = useState(() => ({
+    ...INITIAL_FORM,
+    shippingMethod: hasUnit2 ? "delivery" : "",
+  }));
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const errorRef = useRef(null);
+
+  useEffect(() => {
+    setForm((current) => ({
+      ...current,
+      shippingMethod: hasUnit2 ? (current.shippingMethod || "delivery") : "",
+    }));
+    setErrors((current) => {
+      if (!current.shippingMethod) return current;
+      const next = { ...current };
+      delete next.shippingMethod;
+      return next;
+    });
+  }, [hasUnit2]);
 
   const isDelivery = form.shippingMethod === "delivery";
   const deliveryShipping =
@@ -94,9 +112,9 @@ export function CheckoutPage() {
       : store.flat_shipping_cents;
   const chosenShipping = isDelivery ? deliveryShipping : 0;
   const totalCents = afterDiscountCents + chosenShipping;
-  const chosenCashback = Math.round(
-    totalCents * ((store.cashback_percent || 5) / 100),
-  );
+  const chosenCashback = hasUnit2
+    ? Math.round(totalCents * ((store.cashback_percent || 5) / 100))
+    : 0;
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -117,6 +135,7 @@ export function CheckoutPage() {
     if (onlyDigits(form.phone).length < 10) {
       next.phone = "Informe um telefone com DDD.";
     }
+    if (!form.shippingMethod) next.shippingMethod = "Escolha como você quer receber o pedido.";
 
     if (isDelivery) {
       if (onlyDigits(form.zip).length !== 8) next.zip = "Informe um CEP com 8 números.";
@@ -168,6 +187,7 @@ export function CheckoutPage() {
         quantity: item.quantity,
       })),
       notes,
+      prototype_version: version,
       ...(isDelivery
         ? {
             address: {
@@ -226,9 +246,13 @@ export function CheckoutPage() {
           <span className="eyebrow">Quase lá</span>
           <h1>Finalizar pedido</h1>
           <p className="lead">
-            Preencha seus dados para reservar as peças. O pedido é registrado no ateliê e a
-            gente confirma por e-mail ou telefone.
+            Preencha seus dados em três partes: contato, entrega e pagamento. O pedido é
+            registrado no ateliê e a gente confirma por e-mail ou telefone.
           </p>
+          <Nudge minVersion="unit3">
+            Os campos estão agrupados em três partes curtas para facilitar a leitura e reduzir
+            o esforço de preencher tudo de uma vez (blocamento). O resumo do pedido fica ao lado.
+          </Nudge>
         </div>
 
         <div className="checkout__grid">
@@ -263,7 +287,7 @@ export function CheckoutPage() {
 
             <section className="form-section" aria-labelledby="contato-title">
               <div className="form-section__head">
-                <span className="form-section__step" aria-hidden="true">1</span>
+                {hasUnit3 ? <span className="form-section__step" aria-hidden="true">1</span> : null}
                 <h2 className="form-section__title" id="contato-title">Contato</h2>
               </div>
               <div className="form-grid form-grid--2">
@@ -305,11 +329,14 @@ export function CheckoutPage() {
 
             <section className="form-section" aria-labelledby="entrega-title">
               <div className="form-section__head">
-                <span className="form-section__step" aria-hidden="true">2</span>
+                {hasUnit3 ? <span className="form-section__step" aria-hidden="true">2</span> : null}
                 <h2 className="form-section__title" id="entrega-title">Entrega</h2>
               </div>
 
-              <fieldset style={{ border: 0, padding: 0 }}>
+              <fieldset
+                style={{ border: 0, padding: 0 }}
+                aria-describedby={errors.shippingMethod ? "checkout-shipping-error" : undefined}
+              >
                 <legend className="field__label" style={{ marginBottom: "var(--space-2)" }}>
                   Como você quer receber?
                 </legend>
@@ -329,8 +356,9 @@ export function CheckoutPage() {
                         {deliveryShipping === 0 ? "grátis" : formatBRL(deliveryShipping)}
                       </span>
                       <span className="choice__description">
-                        Até 2 dias úteis. Frete grátis acima de{" "}
-                        {formatBRL(store.free_shipping_threshold_cents)}.
+                        {hasUnit2
+                          ? `Até 2 dias úteis. Frete grátis acima de ${formatBRL(store.free_shipping_threshold_cents)}.`
+                          : "Até 2 dias úteis."}
                       </span>
                     </span>
                   </label>
@@ -340,7 +368,7 @@ export function CheckoutPage() {
                       type="radio"
                       name="shipping"
                       value="pickup"
-                      checked={!isDelivery}
+                      checked={form.shippingMethod === "pickup"}
                       onChange={() => update("shippingMethod", "pickup")}
                     />
                     <span className="choice__content">
@@ -351,6 +379,12 @@ export function CheckoutPage() {
                     </span>
                   </label>
                 </div>
+                {errors.shippingMethod ? (
+                  <p className="field__error" id="checkout-shipping-error" role="alert">
+                    <Icon name="info" className="icon icon--sm" />
+                    {errors.shippingMethod}
+                  </p>
+                ) : null}
                 <Nudge>
                   A entrega vem marcada por padrão por ser a opção mais escolhida (efeito
                   padrão). A retirada é gratuita e não muda o preço das peças.
@@ -436,7 +470,7 @@ export function CheckoutPage() {
 
             <section className="form-section" aria-labelledby="pagamento-title">
               <div className="form-section__head">
-                <span className="form-section__step" aria-hidden="true">3</span>
+                {hasUnit3 ? <span className="form-section__step" aria-hidden="true">3</span> : null}
                 <h2 className="form-section__title" id="pagamento-title">Pagamento</h2>
               </div>
               <fieldset style={{ border: 0, padding: 0 }}>
@@ -528,6 +562,12 @@ export function CheckoutPage() {
                 })}
               </div>
 
+              <Nudge minVersion="unit3">
+                Nome, tamanho, cor e valores aparecem novamente neste resumo para você conferir
+                antes de concluir (efeito de espaçamento). Corrija a quantidade no carrinho se
+                precisar.
+              </Nudge>
+
               <div className="cart-summary">
                 <div className="summary-row">
                   <span>Subtotal</span>
@@ -540,18 +580,30 @@ export function CheckoutPage() {
                   </div>
                 ) : null}
                 <div className="summary-row">
-                  <span>{isDelivery ? "Entrega" : "Retirada no ateliê"}</span>
-                  <span>{chosenShipping === 0 ? "Grátis" : formatBRL(chosenShipping)}</span>
+                  <span>
+                    {isDelivery
+                      ? "Entrega"
+                      : form.shippingMethod === "pickup"
+                        ? "Retirada no ateliê"
+                        : "Recebimento"}
+                  </span>
+                  <span>
+                    {!form.shippingMethod
+                      ? "Escolha uma opção"
+                      : chosenShipping === 0
+                        ? "Grátis"
+                        : formatBRL(chosenShipping)}
+                  </span>
                 </div>
                 <div className="summary-row summary-row--total">
                   <span>Total</span>
                   <span>{formatBRL(totalCents)}</span>
                 </div>
-                <p className="field__hint">
+                {hasUnit2 ? <p className="field__hint">
                   Crédito para a próxima compra: <strong>{formatBRL(chosenCashback)}</strong>{" "}
                   ({store.cashback_percent}% do total).
-                </p>
-                {discountCents === 0 ? (
+                </p> : null}
+                {hasUnit2 && discountCents === 0 ? (
                   <p className="field__hint">
                     Com 3 peças diferentes, você ganha 15% de desconto.{" "}
                     <Link className="link-underline" to="/produtos">
@@ -559,11 +611,11 @@ export function CheckoutPage() {
                     </Link>
                   </p>
                 ) : null}
-                <Nudge>
+                {hasUnit2 ? <Nudge>
                   O cashback é exibido em reais para reforçar o valor percebido
                   (contabilidade mental). O crédito é real e fica registrado no ateliê após
                   a compra.
-                </Nudge>
+                </Nudge> : null}
               </div>
             </div>
 

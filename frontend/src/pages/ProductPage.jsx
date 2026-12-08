@@ -14,6 +14,7 @@ import { Icon } from "../components/Icon";
 import { ProductGrid } from "../components/ProductGrid";
 import { useCart } from "../context/CartContext";
 import { useStore } from "../context/StoreContext";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 import { useResource } from "../hooks/useResource";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { countdownLabel, useCountdown } from "../hooks/useCountdown";
@@ -43,21 +44,25 @@ export function ProductPage() {
 
   const { addItem } = useCart();
   const store = useStore();
+  const { hasUnit2, hasUnit3 } = usePrototypeVersion();
   const promo = useCountdown(store.promo_ends_at);
 
   const [color, setColor] = useState("");
   const [size, setSize] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [colorError, setColorError] = useState("");
   const [sizeError, setSizeError] = useState("");
+  const colorGroupRef = useRef(null);
   const sizeGroupRef = useRef(null);
 
   useEffect(() => {
     if (!product) return;
-    setColor(product.colors[0]?.name || "");
+    setColor(hasUnit2 ? product.colors[0]?.name || "" : "");
     setSize("");
     setQuantity(1);
+    setColorError("");
     setSizeError("");
-  }, [product?.slug]);
+  }, [product?.slug, hasUnit2]);
 
   const related = useResource(
     (signal) => {
@@ -122,8 +127,19 @@ export function ProductPage() {
   );
   const lowStock = product.stock > 0 && product.stock <= 5;
   const soldOut = product.stock === 0;
+  const stockBadge = product.badge === "Últimas unidades"
+    ? (lowStock ? `Estoque: ${product.stock}` : null)
+    : product.badge;
 
   function handleAddToCart() {
+    if (!color) {
+      setColorError("Escolha uma cor para adicionar ao carrinho.");
+      window.setTimeout(() => {
+        colorGroupRef.current?.querySelector("input")?.focus();
+      }, 0);
+      return;
+    }
+
     if (!size) {
       setSizeError("Escolha um tamanho para adicionar ao carrinho.");
       window.setTimeout(() => {
@@ -161,11 +177,11 @@ export function ProductPage() {
               fetchPriority="high"
             />
             <div className="product-gallery__badges">
-              {percent > 0 ? (
+              {hasUnit2 && percent > 0 ? (
                 <span className="badge badge--sale">-{percent}%</span>
               ) : null}
-              {product.badge ? (
-                <span className="badge badge--accent">{product.badge}</span>
+              {hasUnit2 && stockBadge ? (
+                <span className="badge badge--accent">{stockBadge}</span>
               ) : null}
               {soldOut ? <span className="badge badge--outline">Esgotada</span> : null}
             </div>
@@ -180,32 +196,38 @@ export function ProductPage() {
           <div className="stack-sm">
             <span className="eyebrow">{product.category}</span>
             <h1 className="product-title">{product.name}</h1>
-            <div className="product-meta">
-              <a href="#avaliacoes" className="rating">
-                <span className="visually-hidden">Ir para as avaliações: </span>
-                <Rating value={product.rating} count={product.review_count} />
-              </a>
-              <span className="muted" style={{ fontSize: "var(--text-xs)" }}>
-                {plural(product.sales_week, "compra recente", "compras recentes")} nesta semana
-              </span>
-            </div>
+            {hasUnit2 ? (
+              <div className="product-meta">
+                <a href="#avaliacoes" className="rating">
+                  <span className="visually-hidden">Ir para as avaliações: </span>
+                  <Rating value={product.rating} count={product.review_count} />
+                </a>
+                <span className="muted" style={{ fontSize: "var(--text-xs)" }}>
+                  {plural(product.sales_week, "compra recente", "compras recentes")} nesta semana
+                </span>
+              </div>
+            ) : null}
           </div>
 
           <p className="product-summary">{product.short_description}</p>
 
           <div className="product-price-block">
-            <PriceTag price={product.price_cents} original={product.original_price_cents} size="lg" />
+            <PriceTag
+              price={product.price_cents}
+              original={hasUnit2 ? product.original_price_cents : null}
+              size="lg"
+            />
             <p className="price__installments">{installmentText(product.price_cents)}</p>
-            <p className="field__hint">
+            {hasUnit2 ? <p className="field__hint">
               Você ganha <strong>{formatBRL(Math.round(product.price_cents * 0.05))}</strong> de
               crédito na próxima compra.
-            </p>
+            </p> : null}
             <Nudge>
               O preço riscado é o valor praticado antes desta campanha, não um valor inflado
               (efeito ancoragem). A economia em reais aparece junto do percentual
               (enquadramento e contabilidade mental).
             </Nudge>
-            {promo && !promo.expired ? (
+            {hasUnit2 && promo && !promo.expired ? (
               <p className="stock-note">
                 <span className="stock-note__dot" aria-hidden="true" />
                 Promoção de lançamento termina em {countdownLabel(promo)}.
@@ -213,10 +235,10 @@ export function ProductPage() {
             ) : null}
           </div>
 
-          <fieldset className="option-group">
+          <fieldset className="option-group" ref={colorGroupRef}>
             <legend className="option-label">
               Cor
-              <span className="option-label__value">{color}</span>
+              <span className="option-label__value">{color || "Selecione"}</span>
             </legend>
             <div className="swatches">
               {product.colors.map((option, index) => (
@@ -226,7 +248,12 @@ export function ProductPage() {
                     name="cor"
                     value={option.name}
                     checked={color === option.name}
-                    onChange={() => setColor(option.name)}
+                    onChange={() => {
+                      setColor(option.name);
+                      setColorError("");
+                    }}
+                    aria-invalid={colorError ? "true" : undefined}
+                    aria-describedby={colorError ? "color-error" : undefined}
                   />
                   <span
                     className="swatch__color"
@@ -238,10 +265,16 @@ export function ProductPage() {
                 </label>
               ))}
             </div>
-            <Nudge>
+            {colorError ? (
+              <p className="field__error" id="color-error" role="alert">
+                <Icon name="info" className="icon icon--sm" />
+                {colorError}
+              </p>
+            ) : null}
+            {hasUnit2 ? <Nudge>
               A primeira cor vem pré-selecionada por conveniência (efeito padrão). Troque
               livremente — todas têm o mesmo preço.
-            </Nudge>
+            </Nudge> : null}
           </fieldset>
 
           <fieldset className="option-group" ref={sizeGroupRef}>
@@ -266,7 +299,7 @@ export function ProductPage() {
                     aria-describedby={sizeError ? "size-error" : undefined}
                   />
                   <span>{option}</span>
-                  {option === sizeHint ? (
+                  {hasUnit2 && option === sizeHint ? (
                     <span className="size-option__hint">Mais escolhido</span>
                   ) : null}
                 </label>
@@ -280,13 +313,16 @@ export function ProductPage() {
             ) : (
               <p className="size-help">
                 <Icon name="ruler" className="icon icon--sm" />
-                Em dúvida? Passe no ateliê para provar ou fale com a gente.
+                {hasUnit3
+                  ? "Confira “Caimento e medidas” abaixo. O tamanho mais escolhido é um dado de pedidos, não uma recomendação do que veste melhor em você."
+                  : "Em dúvida? Confira o caimento e as medidas abaixo ou fale com a gente."}
               </p>
             )}
-            <Nudge>
-              O selo “mais escolhido” usa dados de pedidos e funciona como prova social. Ele
-              não limita sua escolha.
-            </Nudge>
+            {hasUnit2 ? <Nudge minVersion={hasUnit3 ? "unit3" : "unit2"}>
+              {hasUnit3
+                ? "O selo “mais escolhido” usa dados de pedidos e pode influenciar a escolha. Ele não indica o tamanho ideal para cada pessoa; confira o caimento e escolha livremente."
+                : "O selo “mais escolhido” usa dados de pedidos e funciona como prova social. Ele não limita sua escolha."}
+            </Nudge> : null}
           </fieldset>
 
           <div className="stack-sm">
@@ -313,6 +349,13 @@ export function ProductPage() {
                 {soldOut ? "Peça esgotada" : "Adicionar ao carrinho"}
               </Button>
             </div>
+            {hasUnit3 ? <p className="field__hint">
+              A quantidade começa em 1. Ajuste como preferir agora ou no carrinho.
+            </p> : null}
+            {hasUnit3 ? <Nudge minVersion="unit3">
+              A quantidade inicial de 1 unidade evita sugerir uma compra maior por padrão
+              (viés de unidade). Você pode escolher qualquer quantidade dentro do estoque.
+            </Nudge> : null}
             {soldOut ? (
               <p className="stock-note" id="estoque-esgotado">
                 <span className="stock-note__dot" aria-hidden="true" />
@@ -322,17 +365,22 @@ export function ProductPage() {
               <p className={`stock-note ${lowStock ? "" : "stock-note--ok"}`}>
                 <span className="stock-note__dot" aria-hidden="true" />
                 {lowStock
-                  ? `Restam apenas ${product.stock} unidades no ateliê.`
+                  ? hasUnit3
+                    ? `Disponível no ateliê: ${product.stock} unidades.`
+                    : hasUnit2
+                      ? `Restam apenas ${product.stock} unidades no ateliê.`
+                      : `Disponível no ateliê: ${product.stock} unidades.`
                   : `Em estoque: ${product.stock} unidades.`}
               </p>
             )}
-            <Nudge>
-              A informação de estoque é a mesma do ateliê e é atualizada a cada pedido
-              (escassez honesta, sem contador falso).
-            </Nudge>
+            {hasUnit2 ? <Nudge minVersion={hasUnit3 ? "unit3" : "unit2"}>
+              {hasUnit3
+                ? "A quantidade é o estoque real do ateliê, atualizado a cada pedido. O texto informa o dado sem criar urgência emocional ou contador falso."
+                : "A informação de estoque é a mesma do ateliê e é atualizada a cada pedido (escassez honesta, sem contador falso)."}
+            </Nudge> : null}
           </div>
 
-          <section className="bundle-panel" aria-labelledby="kits-produto">
+          {hasUnit2 ? <section className="bundle-panel" aria-labelledby="kits-produto">
             <div className="bundle-panel__head">
               <h2 className="bundle-panel__title" id="kits-produto">
                 Desconto por peças diferentes
@@ -373,7 +421,7 @@ export function ProductPage() {
               serve de comparação para o de 3 peças diferentes, com 15% (efeito chamariz).
               O avulso continua disponível pelo preço cheio.
             </Nudge>
-          </section>
+          </section> : null}
 
           <div className="product-extras">
             <div className="accordion">
@@ -437,7 +485,7 @@ export function ProductPage() {
         </div>
       </div>
 
-      <section className="container reviews" id="avaliacoes" aria-labelledby="avaliacoes-title">
+      {hasUnit2 ? <section className="container reviews" id="avaliacoes" aria-labelledby="avaliacoes-title">
         <div className="section-head">
           <div className="section-head__text">
             <span className="eyebrow">Quem já vestiu</span>
@@ -483,9 +531,9 @@ export function ProductPage() {
             Se você já comprou, conte para a gente como foi a experiência.
           </Alert>
         )}
-      </section>
+      </section> : null}
 
-      {related.data?.length > 0 ? (
+      {hasUnit2 && related.data?.length > 0 ? (
         <section className="container related" aria-labelledby="relacionados-title">
           <div className="section-head">
             <div className="section-head__text">

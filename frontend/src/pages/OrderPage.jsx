@@ -4,9 +4,11 @@ import { Icon } from "../components/Icon";
 import { useResource } from "../hooks/useResource";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api } from "../lib/api";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 import { formatBRL, formatDate, plural } from "../lib/format";
 
 export function OrderPage() {
+  const { hasUnit2 } = usePrototypeVersion();
   const { code } = useParams();
   const location = useLocation();
   const initialOrder = location.state?.order;
@@ -134,11 +136,11 @@ export function OrderPage() {
                 <span>Total</span>
                 <span>{formatBRL(order.total_cents)}</span>
               </div>
-              <p className="field__hint">
+              {hasUnit2 ? <p className="field__hint">
                 <Icon name="gift" className="icon icon--sm" style={{ display: "inline", verticalAlign: "-3px" }} />{" "}
                 Você acumulou <strong>{formatBRL(order.cashback_cents)}</strong> de crédito
                 para a próxima compra.
-              </p>
+              </p> : null}
               <Nudge>
                 O crédito futuro é apresentado em reais para reforçar o valor percebido
                 (contabilidade mental). Ele é registrado no ateliê após a confirmação do

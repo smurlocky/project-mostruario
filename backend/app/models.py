@@ -112,6 +112,7 @@ class OrderIn(BaseModel):
     shipping_method: Literal["delivery", "pickup"] = "delivery"
     items: list[CartItemIn] = Field(min_length=1, max_length=30)
     notes: str | None = Field(default=None, max_length=300)
+    prototype_version: Literal["base", "unit2", "unit3"] = "unit3"
 
     @field_validator("items")
     @classmethod

@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
 import { useStore } from "../context/StoreContext";
 import { countdownLabel, useCountdown } from "../hooks/useCountdown";
+import { usePrototypeVersion } from "../context/PrototypeVersionContext";
 
 const STORAGE_KEY = "maria:promo-dismissed";
 
 export function PromoBar() {
   const store = useStore();
+  const { hasUnit2 } = usePrototypeVersion();
   const remaining = useCountdown(store.promo_ends_at);
   const [dismissed, setDismissed] = useState(() => {
     try {
@@ -17,7 +19,7 @@ export function PromoBar() {
     }
   });
 
-  if (dismissed || !remaining || remaining.expired) return null;
+  if (!hasUnit2 || dismissed || !remaining || remaining.expired) return null;
 
   function dismiss() {
     setDismissed(true);
