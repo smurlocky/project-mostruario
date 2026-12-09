@@ -11,11 +11,11 @@ function badgeTone(label) {
 }
 
 export function ProductCard({ product, eager = false }) {
-  const { hasUnit2 } = usePrototypeVersion();
+  const { hasUnit2, hasUnit3 } = usePrototypeVersion();
   const percent = discountPercent(product.price_cents, product.original_price_cents);
   const lowStock = product.stock > 0 && product.stock <= 5;
   const badgeLabel = product.badge === "Últimas unidades"
-    ? (lowStock ? `Estoque: ${product.stock}` : null)
+    ? (lowStock ? (hasUnit3 ? `Restam ${product.stock}` : `Estoque: ${product.stock}`) : null)
     : product.badge;
 
   return (
@@ -34,7 +34,7 @@ export function ProductCard({ product, eager = false }) {
           {hasUnit2 && percent > 0 ? <Badge tone="sale">-{percent}%</Badge> : null}
           {hasUnit2 && badgeLabel ? <Badge tone={badgeTone(badgeLabel)}>{badgeLabel}</Badge> : null}
           {hasUnit2 && lowStock && !badgeLabel ? (
-            <Badge tone="stock">Estoque: {product.stock}</Badge>
+            <Badge tone="stock">{hasUnit3 ? `Restam ${product.stock}` : `Estoque: ${product.stock}`}</Badge>
           ) : null}
           {product.stock === 0 ? <Badge tone="outline">Esgotada</Badge> : null}
         </div>

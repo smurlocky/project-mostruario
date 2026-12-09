@@ -128,7 +128,7 @@ export function ProductPage() {
   const lowStock = product.stock > 0 && product.stock <= 5;
   const soldOut = product.stock === 0;
   const stockBadge = product.badge === "Últimas unidades"
-    ? (lowStock ? `Estoque: ${product.stock}` : null)
+    ? (lowStock ? (hasUnit3 ? `Restam ${product.stock}` : `Estoque: ${product.stock}`) : null)
     : product.badge;
 
   function handleAddToCart() {
@@ -350,11 +350,11 @@ export function ProductPage() {
               </Button>
             </div>
             {hasUnit3 ? <p className="field__hint">
-              A quantidade começa em 1. Ajuste como preferir agora ou no carrinho.
+              Quer aproveitar os descontos do combo? Combine esta peça com modelos diferentes logo abaixo.
             </p> : null}
             {hasUnit3 ? <Nudge minVersion="unit3">
-              A quantidade inicial de 1 unidade evita sugerir uma compra maior por padrão
-              (viés de unidade). Você pode escolher qualquer quantidade dentro do estoque.
+              O combo considera peças diferentes: veja uma composição concreta e o desconto progressivo
+              antes de decidir. A quantidade desta peça pode ser ajustada aqui ou no carrinho.
             </Nudge> : null}
             {soldOut ? (
               <p className="stock-note" id="estoque-esgotado">
@@ -366,7 +366,7 @@ export function ProductPage() {
                 <span className="stock-note__dot" aria-hidden="true" />
                 {lowStock
                   ? hasUnit3
-                    ? `Disponível no ateliê: ${product.stock} unidades.`
+                    ? `Restam ${product.stock} unidades disponíveis no ateliê.`
                     : hasUnit2
                       ? `Restam apenas ${product.stock} unidades no ateliê.`
                       : `Disponível no ateliê: ${product.stock} unidades.`
@@ -375,7 +375,7 @@ export function ProductPage() {
             )}
             {hasUnit2 ? <Nudge minVersion={hasUnit3 ? "unit3" : "unit2"}>
               {hasUnit3
-                ? "A quantidade é o estoque real do ateliê, atualizado a cada pedido. O texto informa o dado sem criar urgência emocional ou contador falso."
+                ? "A disponibilidade é limitada ao estoque real do ateliê, atualizado a cada pedido. O destaque ajuda a perceber quando uma peça pode se esgotar."
                 : "A informação de estoque é a mesma do ateliê e é atualizada a cada pedido (escassez honesta, sem contador falso)."}
             </Nudge> : null}
           </div>
@@ -537,8 +537,18 @@ export function ProductPage() {
         <section className="container related" aria-labelledby="relacionados-title">
           <div className="section-head">
             <div className="section-head__text">
-              <span className="eyebrow">Combina com</span>
-              <h2 id="relacionados-title">Outras peças de {product.category.toLowerCase()}</h2>
+              <span className="eyebrow">{hasUnit3 ? "Complete seu combo" : "Combina com"}</span>
+              <h2 id="relacionados-title">
+                {hasUnit3
+                  ? "Leve mais peças e economize"
+                  : `Outras peças de ${product.category.toLowerCase()}`}
+              </h2>
+              {hasUnit3 ? (
+                <p className="muted" style={{ maxWidth: "58ch" }}>
+                  Combine peças diferentes para liberar descontos progressivos de até 15% no carrinho.
+                  Você vê o valor economizado antes de finalizar.
+                </p>
+              ) : null}
             </div>
             <div className="section-head__actions">
               <Button as={Link} to={`/produtos?categoria=${encodeURIComponent(product.category)}`} variant="secondary" size="sm">

@@ -121,31 +121,32 @@ aplicar apenas as que podem ser explicadas e auditadas.
 | **Halo/priming** | texto editorial sobre linho, algodão e produção local | home, sobre | conteúdo informativo, sem promessa de benefício não comprovado |
 | **Reciprocidade** | newsletter com conteúdo útil e sem spam | rodapé, home | aviso de uso do e-mail e possibilidade de sair |
 
-## Unidade III — decisões de aplicação
+## Unidade III — crescimento com os cards
 
-Os cards novos foram avaliados com os mesmos critérios de acessibilidade, autonomia e
-transparência. Aplicamos os que ajudam a organizar ou explicar a experiência; não usamos
-pressão social, culpa ou escolhas de quantidade que incentivem comprar além do necessário.
+A Unidade III usa os cards selecionados para aumentar conversão e valor do carrinho:
+destaca produtos, facilita a composição de combos, reforça sinais de confiança e reduz
+atrito até a finalização. Os estímulos devem apoiar a venda com dados e condições reais;
+preços, estoque e descontos permanecem visíveis antes da compra.
 
 | Card | Decisão e aplicação | Onde aparece | Contrapeso |
 | --- | --- | --- | --- |
-| **Blocamento** | checkout agrupado em contato, entrega e pagamento, com etapas numeradas | `CheckoutPage.jsx` | três grupos visíveis; resumo do pedido permanece ao lado |
-| **Espaçamento** | detalhes do produto reaparecem no resumo do checkout, em contexto de conferência | `CheckoutPage.jsx` | apenas dados úteis (nome, tamanho, cor e valores), sem repetir chamadas de venda |
-| **Usabilidade estética** | identidade visual consistente e componentes com estados acessíveis | design system, todas as rotas | estética não é tratada como prova de facilidade; foco, rótulos e controles continuam explícitos |
-| **Von Restorff** | uma peça recebe destaque na curadoria da semana | home | a coleção completa permanece disponível; destaque não esconde outras opções |
-| **Dunning–Kruger** | indicação de tamanho popular é acompanhada de orientação para consultar caimento e medidas | página de produto | popularidade não é apresentada como recomendação individual; alternativa de atendimento humano |
+| **Blocamento** | checkout agrupado em contato, entrega e pagamento, com etapas numeradas para facilitar a conclusão | `CheckoutPage.jsx` | três grupos visíveis; resumo do pedido permanece ao lado |
+| **Espaçamento** | produto e valores aparecem na página e voltam no resumo do checkout, reforçando a decisão e ajudando a concluir | `CheckoutPage.jsx` | dados úteis (nome, tamanho, cor e valores) aparecem para conferência |
+| **Usabilidade estética** | apresentação visual consistente dá destaque aos produtos e aos caminhos de compra | design system, todas as rotas | controles, preços e condições continuam explícitos |
+| **Von Restorff** | uma peça recebe destaque na curadoria para atrair atenção e gerar visitas ao produto | home | a coleção completa permanece disponível; destaque não esconde outras opções |
+| **Dunning–Kruger** | tamanho mais escolhido oferece prova social para reduzir hesitação; caimento e medidas apoiam a escolha | página de produto | popularidade não é recomendação individual; alternativa de atendimento humano |
 | **Porta na cara** | não aplicado | — | não fazemos oferta exagerada seguida de downsell para aproveitar a recusa |
-| **Fala fácil** | frases diretas e instruções curtas nos pontos de escolha | produto e checkout | termos da interface descrevem ações e custos; detalhes continuam disponíveis |
-| **Negatividade** | estoque baixo é descrito como quantidade disponível, sem “restam apenas” | cards e página de produto | informação factual permanece; sem linguagem alarmista ou ocultação de indisponibilidade |
+| **Fala fácil** | frases diretas e instruções curtas reduzem atrito nos pontos de escolha e compra | produto e checkout | termos descrevem ações e custos; detalhes continuam disponíveis |
+| **Negatividade** | estoque baixo recebe sinal visual e quantidade explícita para dar visibilidade à disponibilidade limitada | cards e página de produto | quantidade vem do estoque real; sem contador falso ou ocultação de indisponibilidade |
 | **Competição** | não aplicado | — | sem rankings de clientes, comparação entre pessoas ou pressão por status |
-| **Unidade** | quantidade inicial é 1, com controle livre para alterar | página de produto e carrinho | sem pacotes ou metas de quantidade pré-selecionados; estoque define o limite real |
+| **Unidade** | combos de peças diferentes apresentam uma composição concreta e a economia por faixa | home, página de produto e carrinho | desconto e peças elegíveis ficam claros; compra individual continua disponível |
 
 ### Compromissos adicionais da Unidade III
 
-- Uma informação de popularidade não substitui orientação individual de tamanho.
-- A comunicação de estoque não usa urgência emocional; os números continuam vindo do banco.
+- Prova social, destaque e estoque usam dados existentes, sem criar popularidade ou escassez.
+- O desconto do combo e a economia em reais aparecem antes da finalização.
 - Nenhum card justifica ocultar custos, reduzir alternativas ou dificultar a recusa.
-- A curadoria destaca uma peça, mas não substitui a navegação completa nem a ordenação do catálogo.
+- A curadoria e as sugestões de combo ajudam a vender mais, mantendo catálogo e compra avulsa acessíveis.
 
 ## Seletor de versões do protótipo
 

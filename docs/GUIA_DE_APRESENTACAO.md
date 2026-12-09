@@ -114,23 +114,26 @@ Siga o roteiro da seção 3. Não explique código ainda; mostre a experiência.
 **Conteúdo**
 
 - Unidade II: 11 cards aplicados, 1 parcial e 4 não usados.
-- Unidade III: 6 cards aplicados, 2 parciais e 2 não usados.
+- Unidade III: 7 cards aplicados, 1 parcial e 2 não usados.
 - Toda técnica relevante tem um contrapeso de transparência.
 
 **O que dizer**
 
-> “Avaliei os cards das Unidades II e III com os mesmos critérios. Usei os que ajudam a
-> explicar ou organizar a experiência; deixei de fora os que pressionariam a pessoa.”
+> “Na Unidade III, usei os cards para aumentar conversão e valor do carrinho: destaque,
+> prova social, combos e uma finalização mais simples. Estoque, preços e descontos são reais
+> e ficam claros para a pessoa.”
 
 ### Unidade III no protótipo
 
 - Use o seletor no topo para alternar entre **Base**, **Unidade II** e **Unidade III**. A
   terceira opção acumula as duas unidades anteriores.
-- **Blocamento:** formulário em três etapas nomeadas e resumo do pedido ao lado.
-- **Espaçamento:** itens e valores reaparecem no checkout para conferência.
-- **Von Restorff:** uma peça aparece na curadoria da semana, sem esconder a coleção.
-- **Dunning–Kruger:** popularidade de tamanho não é tratada como recomendação pessoal.
-- **Unidade:** quantidade começa em 1 e fica livre para ajuste.
+- **Blocamento:** formulário em três etapas nomeadas para reduzir abandono no checkout.
+- **Espaçamento:** itens e valores reaparecem no checkout, reforçando a decisão e permitindo conferência.
+- **Von Restorff:** uma peça aparece em destaque para atrair mais visitas ao produto.
+- **Dunning–Kruger:** tamanho popular reduz hesitação; medidas e caimento apoiam a escolha.
+- **Negatividade:** estoque baixo e real ganha visibilidade para acelerar a decisão.
+- **Fala fácil:** instruções diretas facilitam as escolhas e a finalização.
+- **Unidade:** combos de peças diferentes deixam concreta a composição que libera descontos progressivos.
 - **Porta na cara e competição:** não aplicados; não usamos recusa, ranking ou status para pressionar.
 
 ### Slide 7 — Três vieses em detalhe (1 min 30 s)
@@ -280,8 +283,9 @@ Legenda: **Sim** = usado de forma deliberada; **Não** = evitado de propósito;
 ### Contagem para falar em voz alta
 
 > “Na Unidade II, 11 cards foram aplicados, um parcialmente e quatro ficaram de fora. Na
-> Unidade III, seis foram aplicados, dois parcialmente e dois ficaram de fora. Competição e
-> porta na cara não entram porque usariam status ou recusa como pressão.”
+> Unidade III, sete foram aplicados, um parcialmente e dois ficaram de fora. Competição e
+> porta na cara ficaram de fora; os cards aplicados apoiam vendas com informação real e
+> descontos visíveis.”
 
 ### Técnicas complementares (não são cards do baralho)
 

@@ -151,8 +151,8 @@ export function HomePage() {
                   </span>
                 </Link>
                 <Nudge minVersion="unit3">
-                  Uma peça recebe destaque na curadoria da semana (efeito Von Restorff).
-                  A coleção completa continua disponível em “Ver coleção”.
+                  O destaque (efeito Von Restorff) chama atenção para a peça e leva direto
+                  à compra. A coleção completa continua em “Ver coleção”.
                 </Nudge>
               </div>
             ) : null}
@@ -194,12 +194,12 @@ export function HomePage() {
           <div className="container unit3-overview__inner">
             <div>
               <span className="eyebrow">O que muda nesta versão</span>
-              <h2 id="unit3-overview-title">Unidade III: mais contexto nas escolhas</h2>
+              <h2 id="unit3-overview-title">Unidade III: mais motivos para levar</h2>
             </div>
             <ul className="unit3-overview__list">
-              <li><strong>Produto:</strong> orientação de tamanho e estoque em linguagem neutra.</li>
-              <li><strong>Checkout:</strong> contato, entrega e pagamento em três etapas numeradas.</li>
-              <li><strong>Vitrine:</strong> uma peça em destaque; o restante da coleção segue acessível.</li>
+              <li><strong>Vitrine:</strong> peça em destaque e prova social para ajudar a escolher.</li>
+              <li><strong>Combo:</strong> sugestões de outras peças e economia progressiva em evidência.</li>
+              <li><strong>Compra:</strong> escolhas rápidas e checkout organizado em três etapas.</li>
             </ul>
           </div>
         </section>

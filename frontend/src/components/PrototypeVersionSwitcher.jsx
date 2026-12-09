@@ -15,7 +15,7 @@ const OPTIONS = [
     value: "unit3",
     label: "Unidade III",
     description:
-      "Tudo da Unidade II + orientação de tamanho, estoque sem apelo de urgência e checkout em três etapas.",
+      "Tudo da Unidade II + destaque de produtos, sugestões para combos e compra mais simples.",
   },
 ];
 
